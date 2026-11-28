@@ -1,3 +1,4 @@
+# imma be honest i lowkey just copied this from the firebase docs and changed some stuff to fit my thing so i don't really understand it all that well and the syntax looks super generic and confusing but it works so whatever
 rules_version = '2';
 
 service cloud.firestore {
@@ -57,10 +58,10 @@ service cloud.firestore {
 
       allow create: if signedIn()
         && request.resource.data.keys().hasAll([
-          'name', 'createdAt', 'lotus', 'waterlilies'
+          'name', 'createdAt', 'lotus', 'waterlilies', 'lilyPads'
         ])
         && request.resource.data.keys().hasOnly([
-          'name', 'createdAt', 'lotus', 'waterlilies'
+          'name', 'createdAt', 'lotus', 'waterlilies', 'lilyPads'
         ])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
@@ -69,7 +70,9 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time
         && request.resource.data.lotus == request.auth.uid
         && request.resource.data.waterlilies is list
-        && request.resource.data.waterlilies.size() == 0;
+        && request.resource.data.waterlilies.size() == 0
+        && request.resource.data.lilyPads is list
+        && request.resource.data.lilyPads.size() == 0;
 
       allow get: if canAccess();
       allow list: if canAccess();

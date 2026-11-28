@@ -1,6 +1,30 @@
 import * as login from "./login.js";
 import * as firebase from "./firebase.js";
 import * as settings from "./settings.js";
+export async function showPonds(pondId){
+    const sidebar=document.getElementById("sidebar");
+    const pondsDiv=document.getElementById("ponds");
+    if(!pondsDiv){console.error("Ponds div not found");return;}
+    const pond=await firebase.read(`ponds/${pondId}`);
+    if(!pond){console.error("Pond not found");return;}
+    const isLotus=(await login.getCurrentUser()).uid===pond.lotus;
+    console.log("Is lotus:",isLotus);
+    let compiler=`<div id="pondDetails">
+            <h2>${pond.name}</h2>
+            <button id="viewWaterlilies">${pond.waterlilies.length} Waterlilies</button>`;
+    
+    if(isLotus){compiler+=`<button id="addWaterlily">Add Waterlily</button>`;}
+    compiler+=`<p>${pond.lilyPads?.length||"No"} Lily Pads</p>`;
+    if(isLotus){compiler+=`<button id="addLilyPad">Add Lily Pad</button>`;}
+    for(const lilyPad of pond.lilyPads||[]){
+        compiler+=`<button class="lilyPad" data-id="${lilyPad.id}">${lilyPad.name}</button>`;
+    }
+    if(isLotus){compiler+=`<button class="warning" id="deletePond">Delete Pond</button>`;}
+    compiler+=`<button id="backToPonds">Back to Ponds</button></div>`;
+    sidebar.innerHTML=compiler;
+    const backButton=document.getElementById("backToPonds");
+    backButton.addEventListener("click",()=>load());
+};
 export async function loadPonds(container){
     container.innerHTML="";
     const uid=(await login.getCurrentUser()).uid;
@@ -16,7 +40,7 @@ export async function loadPonds(container){
         const pondDiv=document.createElement("div");
         pondDiv.classList.add("pond");
         pondDiv.textContent=pond.data().name;
-        pondDiv.addEventListener("click",()=>{window.location.href=`/pond.html?id=${pond.id}`;});
+        pondDiv.addEventListener("click",()=>{showPonds(pond.id)});
         container.appendChild(pondDiv);
     });
     container.insertAdjacentHTML("beforeend",`<button id="createPond">Create Pond</button>`);
@@ -39,11 +63,13 @@ export async function loadPonds(container){
             if(!pondName){
                 const errorMessage=pondCreationDialog.querySelector("#errorMessage");
                 errorMessage.textContent="Pond name cannot be empty.";
+                createButton.disabled=false;
                 return;
             };
             if(pondName.length>64){
                 const errorMessage=pondCreationDialog.querySelector("#errorMessage");
                 errorMessage.textContent="Pond name cannot exceed 64 characters.";
+                createButton.disabled=false;
                 return;
             };
             try{
@@ -51,7 +77,8 @@ export async function loadPonds(container){
                     name:pondName,
                     createdAt:firebase.getTimestamp(),
                     lotus:(await login.getCurrentUser()).uid,
-                    waterlilies:[]
+                    waterlilies:[],
+                    lilyPads:[]
                 });
                 const errorMessage=pondCreationDialog.querySelector("#errorMessage");
                 errorMessage.textContent="";
