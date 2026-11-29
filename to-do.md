@@ -31,16 +31,16 @@ A Discord-like chatting application. Development priorities are subject to chang
 
 ## 2. Servers(Ponds)
 
-- [ ] Server creation
-- [ ] Server deletion
+- [x] Server creation
+- [x] Server deletion
 - [ ] Server joining
 - [ ] Server leaving
 - [ ] Server invitations
-- [ ] Server member(waterlily) lists
+- [x] Server member(waterlily) lists
 - [ ] Server settings
 - [ ] Server icons
 - [ ] Server descriptions
-- [ ] Server ownership
+- [x] Server ownership
 - [ ] Server ownership transfer
 - [ ] Lotus badge next to server owner
 - [ ] Member management
@@ -51,7 +51,7 @@ A Discord-like chatting application. Development priorities are subject to chang
 
 ## 3. Channels(Lilypads)
 
-- [ ] Channel creation
+- [x] Channel creation
 - [ ] Channel deletion
 - [ ] Channel renaming
 - [ ] Channel descriptions
@@ -133,7 +133,7 @@ A Discord-like chatting application. Development priorities are subject to chang
 ## 8. Security and reliability
 
 - [X] Firestore security rules
-- [ ] Validate all message fields
+- [x] Validate all message fields
 - [ ] Enforce immutable user IDs
 - [ ] Prevent username impersonation
 - [ ] Enforce unique usernames
