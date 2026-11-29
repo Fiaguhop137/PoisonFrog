@@ -22,13 +22,14 @@ const themeLink=document.createElement("link");
 themeLink.rel="stylesheet";
 themeLink.href="themes/darts.css";
 document.head.appendChild(themeLink);
-function safeElementAdd(parent,element,classes,text){ // Dont you just have it when javascript doesnt let you name a varible class for no reason 
+function safeElementAdd(parent,element,classes,text){ // Dont you just hate it when javascript doesnt let you name a varible class for no reason 
     const el=document.createElement(element);
     if(classes){el.classList.add(classes);};
     el.textContent=text;
     parent.appendChild(el);
     return el;
 };
+// split thing into like chat.js or smth so core stays clean
 async function displayMessages(items,prepend=false){
     const fragment=document.createDocumentFragment();
     let previousMessage=null;
