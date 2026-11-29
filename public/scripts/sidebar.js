@@ -22,6 +22,86 @@ export async function showPond(pondId){
     if(isLotus){compiler+=`<button class="warning" id="deletePond">Delete Pond</button>`;}
     compiler+=`<button id="backToPonds">Back to Ponds</button></div>`;
     sidebar.innerHTML=compiler;
+    const viewWaterliliesButton=document.getElementById("viewWaterlilies");
+    viewWaterliliesButton.addEventListener("click",async()=>{
+        const waterlilies=pond.waterlilies||[];
+        const waterliliesDialog=document.createElement("dialog");
+        waterliliesDialog.innerHTML=`
+            <h2>Waterlilies in ${pond.name}</h2>
+            <div id="waterliliesList"></div>
+            <button id="close">Close</button>
+        `;
+        document.body.appendChild(waterliliesDialog);
+        const waterliliesList=waterliliesDialog.querySelector("#waterliliesList");
+        if(waterlilies.length===0){
+            const noWaterliliesMessage=document.createElement("p");
+            noWaterliliesMessage.textContent="No waterlilies in this pond.";
+            waterliliesList.appendChild(noWaterliliesMessage);
+        }
+        waterlilies.forEach(waterlily=>{
+            const waterlilyElement=document.createElement("p");
+            waterlilyElement.textContent=waterlily;
+            waterliliesList.appendChild(waterlilyElement);
+        });
+        addCloseEventListener(waterliliesDialog);
+        waterliliesDialog.showModal();
+    });
+    try{
+        const addWaterlilyButton=document.getElementById("addWaterlily");
+        //lowkey too lazy rn do this later
+    }catch(e){console.log("Not lotus, skipping addWaterlily button setup.");}
+    try{
+        const addLilyPadButton=document.getElementById("addLilyPad");
+        addLilyPadButton.addEventListener("click",async()=>{
+            const lilyPadCreationDialog=document.createElement("dialog");
+            lilyPadCreationDialog.innerHTML=`
+                <h2>Add a new Lily Pad to ${pond.name}</h2>
+                <input type="text" placeholder="Lily Pad name" id="lilyPadName"/>
+                <button id="create">Create</button>
+                <button id="close">Cancel</button>
+                <p class="error" id="errorMessage"></p>
+                <p class="success" id="successMessage"></p>
+            `;
+            document.body.appendChild(lilyPadCreationDialog);
+            const createButton=lilyPadCreationDialog.querySelector("#create");
+            createButton.addEventListener("click",async()=>{
+                createButton.disabled=true;
+                const lilyPadName=lilyPadCreationDialog.querySelector("#lilyPadName").value.trim();
+                if(!lilyPadName){
+                    const errorMessage=lilyPadCreationDialog.querySelector("#errorMessage");
+                    errorMessage.textContent="Lily Pad name cannot be empty.";
+                    createButton.disabled=false;
+                    return;
+                };
+                if(lilyPadName.length>64){
+                    const errorMessage=lilyPadCreationDialog.querySelector("#errorMessage");
+                    errorMessage.textContent="Lily Pad name cannot exceed 64 characters.";
+                    createButton.disabled=false;
+                    return;
+                };
+                try{
+                    await firebase.write(`ponds/${pondId}/lilyPads`,{
+                        name:lilyPadName,
+                        createdAt:firebase.getTimestamp(),
+                        id:firebase.generateId()
+                    });
+                    console.log("Lily Pad created successfully:",lilyPadName);
+                    const errorMessage=lilyPadCreationDialog.querySelector("#errorMessage");
+                    errorMessage.textContent="";
+                    const successMessage=lilyPadCreationDialog.querySelector("#successMessage");
+                    successMessage.textContent=`Lily Pad created successfully!`;
+                    lilyPadCreationDialog.close();
+                    lilyPadCreationDialog.remove();
+                    await showPond(pondId);
+                }catch(error){
+                    console.error("Error creating Lily Pad:",error);
+                    createButton.disabled=false;
+                };
+            });
+            addCloseEventListener(lilyPadCreationDialog);
+            lilyPadCreationDialog.showModal();
+        });
+    }catch(e){console.log("Not lotus, skipping addLilyPad button setup.");}
     const backButton=document.getElementById("backToPonds");
     backButton.addEventListener("click",()=>load());
 };
