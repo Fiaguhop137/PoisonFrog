@@ -19,6 +19,7 @@ export async function load(){
         for(const theme of themes){
             const button=document.createElement("button");
             button.textContent=theme;
+            const themeLink=document.getElementById("themeLink");
             button.addEventListener("click",()=>{themeLink.href=`themes/${theme}.css`;});
             themeContainer.appendChild(button);
         }

@@ -21,6 +21,7 @@ document.head.appendChild(cssLink);
 const themeLink=document.createElement("link");
 themeLink.rel="stylesheet";
 themeLink.href="themes/darts.css";
+themeLink.id="themeLink";
 document.head.appendChild(themeLink);
 // split thing into like chat.js or smth so core stays clean
 async function loadMessages(older=false){

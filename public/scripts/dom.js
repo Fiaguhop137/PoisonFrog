@@ -5,3 +5,12 @@ export function safeElementAdd(parent,element,classes,text){ // Dont you just ha
     parent.appendChild(el);
     return el;
 };
+export function addCloseEventListener(dialog){
+    const closeButton=dialog.querySelector("#close");
+    if(closeButton){
+        closeButton.addEventListener("click",()=>{
+            dialog.close();
+            dialog.remove();
+        });
+    }
+};

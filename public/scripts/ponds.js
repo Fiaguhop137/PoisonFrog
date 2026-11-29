@@ -1,6 +1,7 @@
 import * as login from "./login.js";
 import * as firebase from "./firebase.js";
 import * as sidebar from "./sidebar.js";
+import * as dom from "./dom.js";
 export async function showPond(pondId,container){;
     const pondsDiv=document.getElementById("ponds");
     if(!pondsDiv){console.error("Ponds div not found");return;}
@@ -42,7 +43,7 @@ export async function showPond(pondId,container){;
             waterlilyElement.textContent=waterlily;
             waterliliesList.appendChild(waterlilyElement);
         });
-        addCloseEventListener(waterliliesDialog);
+        dom.addCloseEventListener(waterliliesDialog);
         waterliliesDialog.showModal();
     });
     try{
@@ -96,7 +97,7 @@ export async function showPond(pondId,container){;
                     createButton.disabled=false;
                 };
             });
-            addCloseEventListener(lilyPadCreationDialog);
+            dom.addCloseEventListener(lilyPadCreationDialog);
             lilyPadCreationDialog.showModal();
         });
     }catch(e){console.log("Not lotus, skipping addLilyPad button setup.");}
@@ -162,13 +163,13 @@ export async function load(container){
                 successMessage.textContent=`Pond created successfully!`;
                 pondCreationDialog.close();
                 pondCreationDialog.remove();
-                await loadPonds(container);
+                await ponds.load(container);
             }catch(error){
                 console.error("Error creating pond:",error);
                 createButton.disabled=false;
             };
         });
-        addCloseEventListener(pondCreationDialog);
+        dom.addCloseEventListener(pondCreationDialog);
         pondCreationDialog.showModal();
     });
 };

@@ -28,12 +28,3 @@ export async function load(){
     const settingsButton=document.getElementById("settings");
     settingsButton.addEventListener("click",async()=>await settings.load());
 };
-export function addCloseEventListener(dialog){
-    const closeButton=dialog.querySelector("#close");
-    if(closeButton){
-        closeButton.addEventListener("click",()=>{
-            dialog.close();
-            dialog.remove();
-        });
-    }
-};
