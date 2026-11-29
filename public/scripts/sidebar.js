@@ -1,7 +1,7 @@
 import * as login from "./login.js";
 import * as firebase from "./firebase.js";
 import * as settings from "./settings.js";
-export async function showPonds(pondId){
+export async function showPond(pondId){
     const sidebar=document.getElementById("sidebar");
     const pondsDiv=document.getElementById("ponds");
     if(!pondsDiv){console.error("Ponds div not found");return;}
@@ -11,7 +11,7 @@ export async function showPonds(pondId){
     console.log("Is lotus:",isLotus);
     let compiler=`<div id="pondDetails">
             <h2>${pond.name}</h2>
-            <button id="viewWaterlilies">${pond.waterlilies.length} Waterlilies</button>`;
+            <button id="viewWaterlilies">${pond.waterlilies.length||"No"} Waterlilies</button>`;
     
     if(isLotus){compiler+=`<button id="addWaterlily">Add Waterlily</button>`;}
     compiler+=`<p>${pond.lilyPads?.length||"No"} Lily Pads</p>`;
@@ -40,7 +40,7 @@ export async function loadPonds(container){
         const pondDiv=document.createElement("div");
         pondDiv.classList.add("pond");
         pondDiv.textContent=pond.data().name;
-        pondDiv.addEventListener("click",()=>{showPonds(pond.id)});
+        pondDiv.addEventListener("click",()=>{showPond(pond.id)});
         container.appendChild(pondDiv);
     });
     container.insertAdjacentHTML("beforeend",`<button id="createPond">Create Pond</button>`);
