@@ -31,3 +31,4 @@
  - 1f89a-2026.11.27-16.35.44-0500: its actuallyed called .trim i lied
  - 1f89a-2026.11.28-16.47.27-0500: added lilypads and lotus svg
  - 1f89a-2026.11.29-17.14.28-0500: moved chat logic to ribbits.js and dom utils to dom.js
+ - 1f89a-2026.11.29-17.36.40-0500: split pond logic in the sidebar to ponds.js and also added lilypads...sort of

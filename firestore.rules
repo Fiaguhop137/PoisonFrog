@@ -1,5 +1,5 @@
-# imma be honest i lowkey just copied this from the firebase docs and changed some stuff to fit my thing so i don't really understand it all that well and the syntax looks super generic and confusing but it works so whatever
 rules_version = '2';
+/* imma be honest i lowkey just copied this from the firebase docs and changed some stuff to fit my thing so i don't really understand it all that well and the syntax looks super generic and confusing but it works so whatever */
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -24,6 +24,7 @@ service cloud.firestore {
         ])
         && request.resource.data.author == request.auth.uid
         && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
         && request.resource.data.message.size() <= 10000
         && request.resource.data.timestamp == request.time;
 
@@ -51,28 +52,37 @@ service cloud.firestore {
           && (
             resource.data.lotus == request.auth.uid
             || (
-              request.auth.uid in resource.data.waterlilies
+              resource.data.keys().hasAll(['waterlilies'])
+              && request.auth.uid in resource.data.waterlilies
+            )
+          );
+      }
+
+      function canAccessPond() {
+        let pond = get(/databases/$(database)/documents/ponds/$(pondId)).data;
+        return signedIn()
+          && (
+            pond.lotus == request.auth.uid
+            || (
+              pond.keys().hasAll(['waterlilies'])
+              && request.auth.uid in pond.waterlilies
             )
           );
       }
 
       allow create: if signedIn()
         && request.resource.data.keys().hasAll([
-          'name', 'createdAt', 'lotus', 'waterlilies', 'lilyPads'
+          'name', 'createdAt', 'lotus'
         ])
         && request.resource.data.keys().hasOnly([
-          'name', 'createdAt', 'lotus', 'waterlilies', 'lilyPads'
+          'name', 'createdAt', 'lotus'
         ])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 64
         && request.resource.data.name == request.resource.data.name.trim()
         && request.resource.data.createdAt == request.time
-        && request.resource.data.lotus == request.auth.uid
-        && request.resource.data.waterlilies is list
-        && request.resource.data.waterlilies.size() == 0
-        && request.resource.data.lilyPads is list
-        && request.resource.data.lilyPads.size() == 0;
+        && request.resource.data.lotus == request.auth.uid;
 
       allow get: if canAccess();
       allow list: if canAccess();
@@ -89,20 +99,25 @@ service cloud.firestore {
         && resource.data.lotus == request.auth.uid;
 
       match /lilyPads/{lilyPadId} {
+        allow read: if canAccessPond();
+
         allow create: if signedIn()
           && get(/databases/$(database)/documents/ponds/$(pondId)).data.lotus == request.auth.uid
           && request.resource.data.keys().hasAll([
-            'name', 'createdAt', 'id'
+            'name', 'createdAt'
           ])
           && request.resource.data.keys().hasOnly([
-            'name', 'createdAt', 'id'
+            'name', 'createdAt'
           ])
           && request.resource.data.name is string
           && request.resource.data.name.size() > 0
           && request.resource.data.name.size() <= 64
           && request.resource.data.name == request.resource.data.name.trim()
-          && request.resource.data.createdAt == request.time
-          && request.resource.data.id is string;
+          && request.resource.data.createdAt == request.time;
+      }
+
+      match /waterlilies/{waterlilyId} {
+        allow read: if canAccessPond();
       }
     }
   }

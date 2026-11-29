@@ -58,6 +58,10 @@ export async function read(path){
     const snapshot=await getDoc(doc(database,path));
     return snapshot.exists()?{...snapshot.data(),id:snapshot.id}:null;
 };
+export async function readCollection(path){
+    const snapshot=await getDocs(collection(database,path));
+    return snapshot.docs.map(item=>({...item.data(),id:item.id}));
+};
 export async function getReadable(path,pageSize=20,cursor=null){
     const constraints=[orderBy("timestamp","desc"),orderBy(documentId()),limit(pageSize)];
     if(cursor){constraints.push(startAfter(cursor));};
