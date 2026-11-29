@@ -11,6 +11,7 @@ const firebaseConfig = {
 };
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 // Okay everything after this is my code. I don't know what the above does, but it works. Don't touch it
+// Looking back, why did I capitalize my comments AND use proper grammer? Shame on you, past me. You are a disgrace to bad spellers everywhere. 
 import {getFirestore,doc,collection,getDoc,getDocs,addDoc,setDoc,updateDoc,serverTimestamp,query,orderBy,limit,startAfter,documentId,where} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 let database;
@@ -71,6 +72,7 @@ export async function getCurrentUser(){
     await auth.authStateReady();
     return auth.currentUser;
 };
+export function generateId(){return doc(collection(database,"temp")).id;};
 export async function write(path,data){return (await addDoc(collection(database,path),data)).id;};
 export function onLogin(callback){return onAuthStateChanged(auth,callback);};
 export async function logout(){await signOut(auth);};

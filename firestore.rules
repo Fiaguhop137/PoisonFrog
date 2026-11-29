@@ -87,6 +87,23 @@ service cloud.firestore {
 
       allow delete: if signedIn()
         && resource.data.lotus == request.auth.uid;
+
+      match /lilyPads/{lilyPadId} {
+        allow create: if signedIn()
+          && get(/databases/$(database)/documents/ponds/$(pondId)).data.lotus == request.auth.uid
+          && request.resource.data.keys().hasAll([
+            'name', 'createdAt', 'id'
+          ])
+          && request.resource.data.keys().hasOnly([
+            'name', 'createdAt', 'id'
+          ])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 64
+          && request.resource.data.name == request.resource.data.name.trim()
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.id is string;
+      }
     }
   }
 }

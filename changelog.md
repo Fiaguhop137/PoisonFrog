@@ -30,3 +30,4 @@
  - 1f89a-2026.11.27-16.34.31-0500: added .strip
  - 1f89a-2026.11.27-16.35.44-0500: its actuallyed called .trim i lied
  - 1f89a-2026.11.28-16.47.27-0500: added lilypads and lotus svg
+ - 1f89a-2026.11.29-17.14.28-0500: moved chat logic to ribbits.js and dom utils to dom.js

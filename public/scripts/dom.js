@@ -1,0 +1,7 @@
+export function safeElementAdd(parent,element,classes,text){ // Dont you just hate it when javascript doesnt let you name a varible class for no reason 
+    const el=document.createElement(element);
+    if(classes){el.classList.add(classes);};
+    el.textContent=text;
+    parent.appendChild(el);
+    return el;
+};
