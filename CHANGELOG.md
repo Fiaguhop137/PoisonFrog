@@ -36,3 +36,4 @@
  - 1f89a-2026.11.30-01.58.50-0500: some theme renames
  - 1f89a-2026.11.30-11.04.12-0500: added persistent themes with localstorage
  - 1f89a-2026.11.30-11.27.03-0500: switched to userdata for persistent themes
+ - 1f89a-2026.11.30-11.46.55-0500: slight tweaks to themes
