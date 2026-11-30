@@ -1,6 +1,14 @@
 :root {
     --poison_purple: #821896;
     --frog_green: #65f258;
+    --white:#fff;
+    --black:#000;
+}
+@media(prefers-color-scheme:dark) {
+    :root {
+        --white:#000;
+        --black:#fff;
+    }
 }
 .authorName, .message {
     margin-right: 5px;
@@ -17,6 +25,31 @@ body {
 }
 p, span, small, h1, pre, code {
     color: var(--black);
+}
+#body:has(#loginBox):has(#registerBox) {
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+    align-items: center;
+}
+#body:has(#loginBox):has(#registerBox) #loginBox, #body:has(#loginBox):has(#registerBox) #registerBox {
+    width: 240px;
+    height: 33%;
+    border: 3px solid var(--black);
+    border-radius: 8px;
+    background-color: var(--bg-container);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#body:has(#loginBox):has(#registerBox) input {
+    width: 60%;
+    height: 30px;
+    border-radius: 4px;
+    border: 1px solid var(--black);
+    background-color: var(--bg);
+    color: var(--black);
+    margin-bottom: 10px;
 }
 #body {
     display: grid;

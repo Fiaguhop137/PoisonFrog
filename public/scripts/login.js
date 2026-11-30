@@ -5,11 +5,13 @@ export async function load(){
         <h1>PoisonFrog</h1>
         <p>Welcome to PoisonFrog!</p>
         <div id="loginBox">
+            <h2>Login</h2>
             <input type="text" placeholder="Username" id="loginUsername"/>
             <input type="password" placeholder="Password" id="loginPassword"/>
             <button id="loginButton">Login</button>
         </div>
         <div id="registerBox">
+            <h2>Register</h2>
             <input type="text" placeholder="Username" id="registerUsername"/>
             <input type="password" placeholder="Password" id="registerPassword"/>
             <button id="registerButton">Register</button>

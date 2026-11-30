@@ -20,6 +20,7 @@ cssLink.href="themes/style.css";
 document.head.appendChild(cssLink);
 const themeLink=document.createElement("link");
 themeLink.rel="stylesheet";
+themeLink.href="themes/toxic.css";
 themeLink.id="themeLink";
 document.head.appendChild(themeLink);
 // split thing into like chat.js or smth so core stays clean
