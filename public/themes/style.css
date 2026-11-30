@@ -1,13 +1,67 @@
-:root{
-    --poison_purple:#821896;
-    --frog_green:#65f258;
+:root {
+    --poison_purple: #821896;
+    --frog_green: #65f258;
 }
-.authorName,.message{
+.authorName, .message {
     margin-right: 5px;
 }
-body{
+* {
+    box-sizing: border-box;
+}
+html, body {
+    margin: 0;
+    height: 100%;
+}
+body {
     background-color: var(--bg);
 }
-p,span,small,h1,pre,code{
+p, span, small, h1, pre, code {
     color: var(--black);
+}
+#body {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr) 64px;
+    gap: 12px;
+    padding: 12px;
+    height: 100vh;
+}
+#body > h1 {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    align-self: center;
+}
+#body > p {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    margin: 0;
+    align-self: center;
+}
+#sidebar {
+    grid-column: 1;
+    grid-row: 2 / 5;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    min-height: 0;
+}
+#ribbits {
+    grid-column: 2 / 4;
+    grid-row: 2 / 4;
+    overflow-y: auto;
+    min-height: 0;
+    min-width: 0;
+}
+#ribbit {
+    grid-column: 2;
+    grid-row: 4;
+    width: 100%;
+    min-width: 0;
+}
+#send {
+    grid-column: 3;
+    grid-row: 4;
+    padding: 0 20px;
 }

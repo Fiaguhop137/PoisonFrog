@@ -12,7 +12,7 @@ const firebaseConfig = {
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 // Okay everything after this is my code. I don't know what the above does, but it works. Don't touch it
 // Looking back, why did I capitalize my comments AND use proper grammer? Shame on you, past me. You are a disgrace to bad spellers everywhere. 
-import {getFirestore,doc,collection,getDoc,getDocs,addDoc,setDoc,updateDoc,serverTimestamp,query,orderBy,limit,startAfter,documentId,where} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {getFirestore,doc,collection,getDoc,getDocs,addDoc,setDoc,updateDoc,serverTimestamp,query,orderBy,limit,startAfter,documentId,where,onSnapshot} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 let database;
 let auth;
@@ -39,6 +39,15 @@ export function load(){
     auth=getAuth(app);
     console.log("Firebase loaded");
     return [app,database];
+};
+export async function onNew(path,callback){
+    const constraints=[orderBy("timestamp","desc"),orderBy(documentId()),limit(1)];
+    const q=query(collection(database,path),...constraints);
+    return onSnapshot(q,snapshot=>{
+        snapshot.docChanges().forEach(change=>{
+            if(change.type==="added"){callback({...change.doc.data(),id:change.doc.id});};
+        });
+    });
 };
 export function usernameEmail(username){
     const name=username.trim().toLowerCase();

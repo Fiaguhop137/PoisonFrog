@@ -4,10 +4,10 @@ let cachedAuthorNames={};
 export async function displayMessages(items,messagesDiv,prepend=false){
     const fragment=document.createDocumentFragment();
     let previousMessage=null;
-    let oldEl=null;
+    let oldSmallEl=null;
     for(const message of items){
         const div=document.createElement("div");
-        const time=message.timestamp?.toDate?.().toLocaleString([],{dateStyle:'short',timeStyle:'short'})??"Unknown time";
+        const time=message.timestamp?.toDate?.().toLocaleString([],{dateStyle:'short',timeStyle:'short'})??"now";
         const authorId=typeof message.author==="string"?message.author.trim():"";
         const sameAuthor=previousMessage&&authorId===previousMessage.author;
         const closeTimes=previousMessage&&previousMessage.timestamp&&message.timestamp&&message.timestamp.toDate()-previousMessage.timestamp.toDate()<=1*60*1000;
@@ -29,15 +29,15 @@ export async function displayMessages(items,messagesDiv,prepend=false){
                 dom.safeElementAdd(div,"br","","");
             };
         };
-        if(sameMessage&&oldEl&&sameAuthor&&closeTimes){
-            if(oldEl.textContent.startsWith("(x")){
-                const count=parseInt(oldEl.textContent.slice(2,-1));
-                oldEl.textContent=`(x${count+1})`;
+        if(sameMessage&&oldSmallEl&&sameAuthor&&closeTimes){
+            if(oldSmallEl.textContent.startsWith("(x")){
+                const count=parseInt(oldSmallEl.textContent.slice(2,-1));
+                oldSmallEl.textContent=`(x${count+1})`;
             }
-            else{oldEl.textContent="(x2)";}
+            else{oldSmallEl.textContent="(x2)";}
         }else{
             dom.safeElementAdd(div,"span","message",messageText);
-            oldEl=dom.safeElementAdd(div,"small","message","");
+            oldSmallEl=dom.safeElementAdd(div,"small","message","");
         };
         fragment.appendChild(div);
         previousMessage=message;
