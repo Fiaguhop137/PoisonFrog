@@ -121,7 +121,6 @@ p, span, small, h1, pre, code {
 }
 #userInfo {
     grid-column: 1;
-    grid-row: 5;
     margin-top: auto;
     border-top: 1px solid var(--black);
 }
