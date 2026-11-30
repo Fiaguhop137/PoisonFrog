@@ -8,18 +8,21 @@ export async function displayMessages(items,messagesDiv,prepend=false){
     for(const message of items){
         const div=document.createElement("div");
         const time=message.timestamp?.toDate?.().toLocaleString([],{dateStyle:'short',timeStyle:'short'})??"Unknown time";
-        const sameAuthor=previousMessage&&message.author===previousMessage.author;
+        const authorId=typeof message.author==="string"?message.author.trim():"";
+        const sameAuthor=previousMessage&&authorId===previousMessage.author;
         const closeTimes=previousMessage&&previousMessage.timestamp&&message.timestamp&&message.timestamp.toDate()-previousMessage.timestamp.toDate()<=1*60*1000;
-        const sameMessage=previousMessage&&message.message.trim()===previousMessage.message.trim();
+        const messageText=typeof message.message==="string"?message.message:"";
+        const previousText=typeof previousMessage?.message==="string"?previousMessage.message:"";
+        const sameMessage=previousMessage&&messageText.trim()===previousText.trim();
         if(!sameAuthor||!closeTimes){
-            if(message.author){
-                let authorName=message.author;
+            if(authorId){
+                let authorName=authorId;
                 if(cachedAuthorNames[authorName]){authorName=cachedAuthorNames[authorName];}
                 else{
                     await firebase.read(`frogs/${authorName}`).then(userData=>{
                         if(userData&&userData.username){authorName=userData.username};
                     }).catch(error=>console.error("Error fetching user data:",error));
-                    cachedAuthorNames[message.author]=authorName;
+                    cachedAuthorNames[authorId]=authorName;
                 }
                 dom.safeElementAdd(div,"span","authorName",(authorName||"null"));
                 dom.safeElementAdd(div,"small","timestamp",time);
@@ -33,7 +36,7 @@ export async function displayMessages(items,messagesDiv,prepend=false){
             }
             else{oldEl.textContent="(x2)";}
         }else{
-            dom.safeElementAdd(div,"span","message",message.message);
+            dom.safeElementAdd(div,"span","message",messageText);
             oldEl=dom.safeElementAdd(div,"small","message","");
         };
         fragment.appendChild(div);

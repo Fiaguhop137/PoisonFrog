@@ -34,3 +34,5 @@
  - 1f89a-2026.11.29-17.36.40-0500: split pond logic in the sidebar to ponds.js and also added lilypads...sort of
  - 1f89a-2026.11.29-18.05.09-0500: did some housekeeping, fixed scoping issues, fixed namespaced calling, fixed themeLink variable hanging, and moved adding the close button to dialogs to dom.js
  - 1f89a-2026.11.30-01.58.50-0500: some theme renames
+ - 1f89a-2026.11.30-11.04.12-0500: added persistent themes with localstorage
+ - 1f89a-2026.11.30-11.27.03-0500: switched to userdata for persistent themes

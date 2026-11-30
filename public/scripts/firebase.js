@@ -72,7 +72,7 @@ export async function getReadable(path,pageSize=20,cursor=null){
     };
 };
 export async function getCurrentUser(){
-    if(!auth)load();
+    if(!auth){load();};
     await auth.authStateReady();
     return auth.currentUser;
 };
@@ -81,5 +81,5 @@ export async function write(path,data){return (await addDoc(collection(database,
 export function onLogin(callback){return onAuthStateChanged(auth,callback);};
 export async function logout(){await signOut(auth);};
 export function getTimestamp(){return serverTimestamp();};
-export async function create(path,id,data){return await setDoc(doc(database,path,id),data);};
+export async function create(path,id,data){return await setDoc(doc(database,path,id),data,{merge:true});};
 export async function update(path,data){await updateDoc(doc(database,path),data);};

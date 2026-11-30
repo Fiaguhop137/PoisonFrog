@@ -20,7 +20,7 @@ cssLink.href="themes/style.css";
 document.head.appendChild(cssLink);
 const themeLink=document.createElement("link");
 themeLink.rel="stylesheet";
-themeLink.href="themes/toxic.css";
+themeLink.href=`themes/toxic.css`;
 themeLink.id="themeLink";
 document.head.appendChild(themeLink);
 // split thing into like chat.js or smth so core stays clean
@@ -59,6 +59,14 @@ async function sendMessage(message){
     finally{sendButton.disabled=false;};
 };
 async function loadChat(){
+    try{
+        const user=await firebase.getCurrentUser();
+        const profile=user?.uid?await firebase.read(`frogs/${user.uid}`):null;
+        themeLink.href=`themes/${profile?.preferredTheme||"toxic"}.css`;
+    }catch(e){
+        console.error("Error loading preferred theme:",e,". Defaulting to toxic.");
+        themeLink.href="themes/toxic.css";
+    };
     const body=document.getElementById("body");
     body.innerHTML=`
         <h1>PoisonFrog</h1>

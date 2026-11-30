@@ -37,10 +37,12 @@ service cloud.firestore {
     match /frogs/{uid} {
       allow read: if signedIn();
 
-      allow create: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && !request.resource.data.keys().hasAny(['uid']);
 
       allow update: if isOwner(uid)
-        && request.resource.data.uid == resource.data.uid;
+        && !request.resource.data.diff(resource.data)
+          .affectedKeys().hasAny(['createdAt']);
 
       allow delete: if false;
     }

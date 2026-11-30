@@ -1,4 +1,5 @@
 import * as dom from "./dom.js";
+import * as firebase from "./firebase.js";
 export async function load(){
     const settingsDialog=document.createElement("dialog");
     settingsDialog.innerHTML=`
@@ -21,7 +22,16 @@ export async function load(){
             const button=document.createElement("button");
             button.textContent=theme;
             const themeLink=document.getElementById("themeLink");
-            button.addEventListener("click",()=>{themeLink.href=`themes/${theme}.css`;});
+            button.addEventListener("click",async ()=>{
+                try{
+                    const user=await firebase.getCurrentUser();
+                    if(!user?.uid) return;
+                    await firebase.create("frogs",user.uid,{preferredTheme:theme});
+                    themeLink.href=`themes/${theme}.css`;
+                }catch(error){
+                    console.error("Error saving preferred theme:",error);
+                }
+            });
             themeContainer.appendChild(button);
         }
         dom.addCloseEventListener(settingsDialog);
