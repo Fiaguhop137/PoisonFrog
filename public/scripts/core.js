@@ -86,6 +86,6 @@ async function loadChat(){
         };
     });
     await loadMessages();
-    while(messagesDiv.scrollHeight<=messagesDiv.clientHeight){await loadMessages(true);};
+    while(messagesDiv.scrollHeight<=messagesDiv.clientHeight&&hasMore){await loadMessages(true);};
     await firebase.onNew("ribbits",async()=>{if(messagesDiv.scrollTop+messagesDiv.clientHeight>=messagesDiv.scrollHeight-10){await loadMessages();};});
 };
