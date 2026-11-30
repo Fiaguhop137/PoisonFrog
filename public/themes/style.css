@@ -46,6 +46,64 @@ p, span, small, h1, pre, code {
     gap: 12px;
     overflow-y: auto;
     min-height: 0;
+    border-right: 1px solid var(--black);
+    padding-right: 12px;
+}
+#ponds {
+    grid-column: 1;
+    grid-row: 2;
+    overflow-y: auto;
+    min-height: 0;
+}
+.pond {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    padding: 10px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    box-sizing: border-box;
+    border: 1px solid var(--black);
+}
+#createPond, #logout, #settings {
+    border-radius: 50%;
+    font-size: 0;
+    aspect-ratio: 1;
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+}
+#createPond {
+    grid-column: 1;
+    grid-row: 3;
+    width: 48px;
+}
+#createPond::before {
+    content: "+";
+    font-size: 24px;
+}
+#userInfo {
+    grid-column: 1;
+    grid-row: 5;
+    margin-top: auto;
+    border-top: 1px solid var(--black);
+}
+#logout, #settings {
+    width: 24px;
+}
+#logout::before {
+    content: "⏻";
+    font-size: 16px;
+    line-height: 1;
+}
+#settings::before {
+    content: "⚙";
+    font-size: 16px;
+    line-height: 1;
 }
 #ribbits {
     grid-column: 2 / 4;
