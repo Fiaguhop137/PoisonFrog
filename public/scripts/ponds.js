@@ -2,7 +2,7 @@ import * as login from "./login.js";
 import * as firebase from "./firebase.js";
 import * as sidebar from "./sidebar.js";
 import * as dom from "./dom.js";
-export async function showPond(pondId,container){;
+export async function showPond(pondId,container){
     const pondsDiv=document.getElementById("ponds");
     if(!pondsDiv){console.error("Ponds div not found");return;}
     const pond=await firebase.read(`ponds/${pondId}`);
@@ -49,7 +49,7 @@ export async function showPond(pondId,container){;
     try{
         const addWaterlilyButton=document.getElementById("addWaterlily");
         //lowkey too lazy rn do this later
-    }catch(e){console.log("Not lotus, skipping addWaterlily button setup.");}
+    }catch(e){console.log("Not lotus, skipping addWaterlily button setup.");};
     try{
         const addLilyPadButton=document.getElementById("addLilyPad");
         addLilyPadButton.addEventListener("click",async()=>{
@@ -100,7 +100,7 @@ export async function showPond(pondId,container){;
             dom.addCloseEventListener(lilyPadCreationDialog);
             lilyPadCreationDialog.showModal();
         });
-    }catch(e){console.log("Not lotus, skipping addLilyPad button setup.");}
+    }catch(e){console.log("Not lotus, skipping addLilyPad button setup.");};
     const backButton=document.getElementById("backToPonds");
     backButton.addEventListener("click",()=>sidebar.load());
 };
@@ -163,7 +163,7 @@ export async function load(container){
                 successMessage.textContent=`Pond created successfully!`;
                 pondCreationDialog.close();
                 pondCreationDialog.remove();
-                await ponds.load(container);
+                await load(container);
             }catch(error){
                 console.error("Error creating pond:",error);
                 createButton.disabled=false;

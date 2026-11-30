@@ -1,3 +1,4 @@
+import * as dom from "./dom.js";
 export async function load(){
     const settingsDialog=document.createElement("dialog");
     settingsDialog.innerHTML=`
@@ -23,11 +24,8 @@ export async function load(){
             button.addEventListener("click",()=>{themeLink.href=`themes/${theme}.css`;});
             themeContainer.appendChild(button);
         }
-        settingsDialog.querySelector("#close").addEventListener("click",()=>{
-            settingsDialog.close();
-            settingsDialog.remove();
-        });
+        dom.addCloseEventListener(settingsDialog);
     });
-    addCloseEventListener(settingsDialog);
+    dom.addCloseEventListener(settingsDialog);
     settingsDialog.showModal();
 };
