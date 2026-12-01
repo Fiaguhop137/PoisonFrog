@@ -67,6 +67,7 @@ export async function loadMessages(older=false){
     finally{loading=false;};
 };
 export async function sendMessage(message,place){
+    messageText.value="";
     const user=await firebase.getCurrentUser();
     if(!message.trim()||!user)return;
     sendButton.disabled=true;
@@ -77,7 +78,6 @@ export async function sendMessage(message,place){
             timestamp:firebase.getTimestamp()
         });
         console.log("Message sent successfully:",message);
-        messageText.value="";
         await loadMessages();
     }
     catch(error){console.error("Error sending message:",error);}
@@ -90,11 +90,11 @@ export async function load(){
     messagesDiv.addEventListener("scroll",()=>{
         if(messagesDiv.scrollTop===0&&hasMore&&!loading){loadMessages(true);};
     });
-    sendButton.addEventListener("click",()=>sendMessage(messageText.value,"ribbits"));
-    messageText.addEventListener("keydown",(e)=>{
+    sendButton.addEventListener("click",async ()=>await sendMessage(messageText.value,"ribbits"));
+    messageText.addEventListener("keydown",async (e)=>{
         if(e.key==="Enter"&&!e.shiftKey){
             e.preventDefault();
-            sendMessage(messageText.value,"ribbits");
+            await sendMessage(messageText.value,"ribbits");
         };
     });
     await loadMessages();
