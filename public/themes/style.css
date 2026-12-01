@@ -32,7 +32,7 @@ p, span, small, h1, pre, code {
     flex-direction: column;
     align-items: center;
 }
-#body:has(#loginBox):has(#registerBox) #loginBox, #body:has(#loginBox):has(#registerBox) #registerBox {
+#loginBox, #registerBox {
     width: 240px;
     height: 33%;
     border: 3px solid var(--black);
@@ -51,13 +51,22 @@ p, span, small, h1, pre, code {
     color: var(--black);
     margin-bottom: 10px;
 }
+#body:has(#loginBox):has(#registerBox) button {
+    width: 60%;
+    height: 30px;
+    border-radius: 4px;
+    border: 1px solid var(--black);
+    background-color: var(--bg);
+    color: var(--black);
+    cursor: pointer;
+}
 #body {
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr) auto;
     grid-template-rows: auto auto minmax(0, 1fr) 64px;
     gap: 12px;
     padding: 12px;
-    height: 100vh;
+    height: 100dvh;
 }
 #body > h1 {
     grid-column: 1;
@@ -101,8 +110,10 @@ p, span, small, h1, pre, code {
     user-select: none;
     box-sizing: border-box;
     border: 1px solid var(--black);
+    color: var(--black);
+    background-color: var(--bg-button);
 }
-#createPond, #logout, #settings {
+#logout, #settings {
     border-radius: 50%;
     font-size: 0;
     aspect-ratio: 1;
@@ -110,14 +121,32 @@ p, span, small, h1, pre, code {
     place-items: center;
     padding: 0;
 }
+.pond:hover, #createPond:hover, #logout:hover, #settings:hover {
+    background-color: var(--bg-button-hover);
+}
 #createPond {
-    grid-column: 1;
-    grid-row: 3;
-    width: 48px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    box-sizing: border-box;
+    border: 1px solid var(--black);
+    width: 100%;
+    margin-top: 12px;
+    padding: 6px;
+    color: var(--black);
+    background-color: var(--bg-button);
 }
 #createPond::before {
     content: "+";
     font-size: 24px;
+    display: flex;
+    align-items: center;
+    line-height: 1;
 }
 #userInfo {
     grid-column: 1;

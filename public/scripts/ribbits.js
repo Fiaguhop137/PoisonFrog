@@ -1,6 +1,12 @@
 import * as firebase from "./firebase.js";
 import * as dom from "./dom.js";
+const PAGE_SIZE=20;
+let cursor=null;
+let loading=false;
+let hasMore=true;
+let sendButton,messageText,messagesDiv;
 let cachedAuthorNames={};
+const currentUser=await firebase.getCurrentUser();
 export async function displayMessages(items,messagesDiv,prepend=false){
     const fragment=document.createDocumentFragment();
     let previousMessage=null;
@@ -44,4 +50,54 @@ export async function displayMessages(items,messagesDiv,prepend=false){
     };
     if(prepend){messagesDiv.prepend(fragment);}
     else{messagesDiv.appendChild(fragment);};
+};
+export async function loadMessages(older=false){
+    if(loading||(!hasMore&&older))return;
+    loading=true;
+    const previousScrollHeight=messagesDiv.scrollHeight;
+    try{
+        const page=await firebase.getReadable("ribbits",PAGE_SIZE,older?cursor:null);
+        if(!older){messagesDiv.replaceChildren();};
+        await displayMessages(page.items.reverse(),messagesDiv,older);
+        cursor=page.nextCursor;
+        hasMore=!!cursor;
+        if(older){messagesDiv.scrollTop=messagesDiv.scrollHeight-previousScrollHeight;}
+        else{messagesDiv.scrollTop=messagesDiv.scrollHeight;};
+    }
+    catch(error){console.error("Error loading messages:",error);}
+    finally{loading=false;};
+};
+export async function sendMessage(message,place){
+    if(!message.trim()||!currentUser)return;
+    sendButton.disabled=true;
+    try{
+        await firebase.write(place,{
+            author:currentUser.uid,
+            message:message,
+            timestamp:firebase.getTimestamp()
+        });
+        console.log("Message sent successfully:",message);
+        messageText.value="";
+        await loadMessages();
+    }
+    catch(error){console.error("Error sending message:",error);}
+    finally{sendButton.disabled=false;};
+};
+export async function load(){
+    sendButton=document.getElementById("send");
+    messageText=document.getElementById("ribbit");
+    messagesDiv=document.getElementById("ribbits");
+    messagesDiv.addEventListener("scroll",()=>{
+        if(messagesDiv.scrollTop===0&&hasMore&&!loading){loadMessages(true);};
+    });
+    sendButton.addEventListener("click",()=>sendMessage(messageText.value));
+    messageText.addEventListener("keydown",(e)=>{
+        if(e.key==="Enter"&&!e.shiftKey){
+            e.preventDefault();
+            sendMessage(messageText.value,"ribbits");
+        };
+    });
+    await loadMessages();
+    while(messagesDiv.scrollHeight<=messagesDiv.clientHeight&&hasMore){await loadMessages(true);};
+    await firebase.onNew("ribbits",async()=>{if(messagesDiv.scrollTop+messagesDiv.clientHeight>=messagesDiv.scrollHeight-10){await loadMessages();};});
 };

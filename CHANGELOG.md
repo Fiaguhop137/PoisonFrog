@@ -39,3 +39,4 @@
  - 1f89a-2026.11.30-11.46.55-0500: slight tweaks to themes
  - 1f89a-2026.11.30-12.47.41-0500: added a LOT of style stuff and i know i said i wasnt gonna do this but like i wanted it to look nice and this was easy
  - 1f89a-2026.11.30-18.13.59-0500: did a bunch of css so now it actually looks like a functional app or smth
+ - 1f89a-2026.11.30-19.50.25-0500: css is hard. almost harder than cpp

@@ -2,11 +2,15 @@
     color-scheme:light dark;
     --bg:#fff2e7;
     --bg-container:#f9f9fb;
+    --bg-button:#fff2e7;
+    --bg-button-hover:#ddcfe3;
 }
 @media(prefers-color-scheme:dark){
     :root{
         color-scheme:dark;
         --bg:#281d4e;
         --bg-container:#281d4e;
+        --bg-button:#281d4e;
+        --bg-button-hover:#423567;
     }
 }
