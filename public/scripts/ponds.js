@@ -11,26 +11,22 @@ export async function showPond(pondId,container){
     if(!pond){console.error("Pond not found");return;}
     const isLotus=(await login.getCurrentUser()).uid===pond.lotus;
     if(isLotus){console.log("User is the lotus of this pond");}
-    let compiler=`<div id="pondDetails">
-            <h2>${pond.name}</h2>
-            <button id="viewWaterlilies">${waterlilies.length||"No"} Waterlilies</button>`;
-    if(isLotus){compiler+=`<button id="addWaterlily">Add Waterlily</button>`;}
-    compiler+=`<p>${lilyPads?.length||"No"} Lily Pads</p>`;
-    if(isLotus){compiler+=`<button id="addLilyPad">Add Lily Pad</button>`;}
-    for(const lilyPad of lilyPads||[]){
-        compiler+=`<button class="lilyPad" data-id="${lilyPad.id}">${lilyPad.name}</button>`;
-    }
-    if(isLotus){compiler+=`<button class="warning" id="deletePond">Delete Pond</button>`;}
-    compiler+=`<button id="backToPonds">Back to Ponds</button></div>`;
-    container.innerHTML=compiler;
+    const pondDetailsDiv=dom.safeElementAdd(container,"div","pondDetails","");
+    dom.safeElementAdd(pondDetailsDiv,"h2","",pond.name);
+    dom.safeElementAdd(pondDetailsDiv,"button","viewWaterlilies",`${waterlilies.length||"No"} Waterlilies`);
+    dom.safeElementAdd(pondDetailsDiv,"p","",`Waterlilies: ${waterlilies.length||"No"}`);
+    if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","addWaterlily","Add Waterlily");};
+    dom.safeElementAdd(pondDetailsDiv,"p","",`Lily Pads: ${lilyPads?.length||"No"}`);
+    if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","addLilyPad","Add Lily Pad");}
+    for(const lilyPad of lilyPads||[]){dom.safeElementAdd(pondDetailsDiv,"button",lilyPad.id,lilyPad.name,"lilyPad");}
+    if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","deletePond","Delete Pond");}
+    dom.safeElementAdd(pondDetailsDiv,"button","backToPonds","Back to Ponds");
     const viewWaterliliesButton=document.getElementById("viewWaterlilies");
     viewWaterliliesButton.addEventListener("click",async()=>{
         const waterliliesDialog=document.createElement("dialog");
-        waterliliesDialog.innerHTML=`
-            <h2>Waterlilies in ${pond.name}</h2>
-            <div id="waterliliesList"></div>
-            <button id="close">Close</button>
-        `;
+        dom.safeElementAdd(waterliliesDialog,"h2","",`Waterlilies in ${pond.name}`);
+        dom.safeElementAdd(waterliliesDialog,"div","waterliliesList","");
+        dom.safeElementAdd(waterliliesDialog,"button","close","Close");
         document.body.appendChild(waterliliesDialog);
         const waterliliesList=waterliliesDialog.querySelector("#waterliliesList");
         if(waterlilies.length===0){
@@ -54,14 +50,13 @@ export async function showPond(pondId,container){
         const addLilyPadButton=document.getElementById("addLilyPad");
         addLilyPadButton.addEventListener("click",async()=>{
             const lilyPadCreationDialog=document.createElement("dialog");
-            lilyPadCreationDialog.innerHTML=`
-                <h2>Add a new Lily Pad to ${pond.name}</h2>
-                <input type="text" placeholder="Lily Pad name" id="lilyPadName"/>
-                <button id="create">Create</button>
-                <button id="close">Cancel</button>
-                <p class="error" id="errorMessage"></p>
-                <p class="success" id="successMessage"></p>
-            `;
+            dom.safeElementAdd(lilyPadCreationDialog,"h2","",`Add a new Lily Pad to ${pond.name}`);
+            dom.safeElementAdd(lilyPadCreationDialog,"input","lilyPadName","","");
+            dom.safeElementAdd(lilyPadCreationDialog,"button","create","Create");
+            dom.safeElementAdd(lilyPadCreationDialog,"button","close","Cancel");
+            dom.safeElementAdd(lilyPadCreationDialog,"p","errorMessage","","error");
+            dom.safeElementAdd(lilyPadCreationDialog,"p","successMessage","","success");
+            dom.addCloseEventListener(lilyPadCreationDialog);
             document.body.appendChild(lilyPadCreationDialog);
             const createButton=lilyPadCreationDialog.querySelector("#create");
             createButton.addEventListener("click",async()=>{
@@ -97,7 +92,6 @@ export async function showPond(pondId,container){
                     createButton.disabled=false;
                 };
             });
-            dom.addCloseEventListener(lilyPadCreationDialog);
             lilyPadCreationDialog.showModal();
         });
     }catch(e){console.log("Not lotus, skipping addLilyPad button setup.");};

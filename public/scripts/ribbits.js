@@ -6,7 +6,6 @@ let loading=false;
 let hasMore=true;
 let sendButton,messageText,messagesDiv;
 let cachedAuthorNames={};
-const currentUser=await firebase.getCurrentUser();
 export async function displayMessages(items,messagesDiv,prepend=false){
     const fragment=document.createDocumentFragment();
     let previousMessage=null;
@@ -30,8 +29,8 @@ export async function displayMessages(items,messagesDiv,prepend=false){
                     }).catch(error=>console.error("Error fetching user data:",error));
                     cachedAuthorNames[authorId]=authorName;
                 }
-                dom.safeElementAdd(div,"span","authorName",(authorName||"null"));
-                dom.safeElementAdd(div,"small","timestamp",time);
+                dom.safeElementAdd(div,"span","",(authorName||"null"),"authorName");
+                dom.safeElementAdd(div,"small","",time,"timestamp");
                 dom.safeElementAdd(div,"br","","");
             };
         };
@@ -42,8 +41,8 @@ export async function displayMessages(items,messagesDiv,prepend=false){
             }
             else{oldSmallEl.textContent="(x2)";}
         }else{
-            dom.safeElementAdd(div,"span","message",messageText);
-            oldSmallEl=dom.safeElementAdd(div,"small","message","");
+            dom.safeElementAdd(div,"span","",messageText,"message");
+            oldSmallEl=dom.safeElementAdd(div,"small","","","message");
         };
         fragment.appendChild(div);
         previousMessage=message;
@@ -68,11 +67,12 @@ export async function loadMessages(older=false){
     finally{loading=false;};
 };
 export async function sendMessage(message,place){
-    if(!message.trim()||!currentUser)return;
+    const user=await firebase.getCurrentUser();
+    if(!message.trim()||!user)return;
     sendButton.disabled=true;
     try{
         await firebase.write(place,{
-            author:currentUser.uid,
+            author:user.uid,
             message:message,
             timestamp:firebase.getTimestamp()
         });
@@ -90,7 +90,7 @@ export async function load(){
     messagesDiv.addEventListener("scroll",()=>{
         if(messagesDiv.scrollTop===0&&hasMore&&!loading){loadMessages(true);};
     });
-    sendButton.addEventListener("click",()=>sendMessage(messageText.value));
+    sendButton.addEventListener("click",()=>sendMessage(messageText.value,"ribbits"));
     messageText.addEventListener("keydown",(e)=>{
         if(e.key==="Enter"&&!e.shiftKey){
             e.preventDefault();
