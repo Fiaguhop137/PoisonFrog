@@ -4,6 +4,7 @@ import * as dom from "./dom.js";
 const PAGE_SIZE=20;
 let cursor=null;
 let loading=false;
+let scrollAmount=0;
 let hasMore=true;
 // im not a hypocrit okay i know you can empty declare them i just wasnt sure if you could also assign them in the same line
 let sendButton,messageText,messagesDiv;
@@ -68,15 +69,15 @@ export async function displayMessages(items){
     return fragment;
 };
 export async function loadMessages(older=false){
-    if(loading||(!hasMore&&older))return;
+    if(loading||(!hasMore&&older)){return;};
     loading=true;
     const previousScrollHeight=messagesDiv.scrollHeight;
     try{
-        const page=await firebase.getReadable("ribbits",PAGE_SIZE,older?cursor:null);
-        if(!older){messagesDiv.replaceChildren();};
+        const page=await firebase.getReadable("ribbits",PAGE_SIZE*(scrollAmount+1),older?cursor:null);
+        if(!messagesDiv.scrollHeight>=messagesDiv.clientHeight){scrollAmount+=1;};
         const newFragment=await displayMessages(page.items.reverse());
         if(older){messagesDiv.prepend(newFragment);}
-        else{messagesDiv.appendChild(newFragment);};
+        else{messagesDiv.replaceChildren(newFragment);};
         cursor=page.nextCursor;
         hasMore=!!cursor;
         if(older){messagesDiv.scrollTop=messagesDiv.scrollHeight-previousScrollHeight;}
@@ -88,7 +89,7 @@ export async function loadMessages(older=false){
 export async function sendMessage(message,place){
     messageText.value="";
     const user=await firebase.getCurrentUser();
-    if(!message.trim()||!user)return;
+    if(!message.trim()||!user){return;};
     sendButton.disabled=true;
     try{
         await firebase.write(place,{
@@ -106,8 +107,9 @@ export async function load(){
     sendButton=document.getElementById("send");
     messageText=document.getElementById("ribbit");
     messagesDiv=document.getElementById("ribbits");
+    // 100px tolerance for scrollTop because sometimes it doesnt get to exactly the bottom and i dont know why
     messagesDiv.addEventListener("scroll",()=>{
-        if(messagesDiv.scrollTop===0&&hasMore&&!loading){loadMessages(true);};
+        if(messagesDiv.scrollTop<=100&&hasMore&&!loading){loadMessages(true);};
     });
     sendButton.addEventListener("click",async ()=>await sendMessage(messageText.value,"ribbits"));
     messageText.addEventListener("keydown",async (e)=>{
@@ -117,9 +119,14 @@ export async function load(){
         };
     });
     await loadMessages();
-    while(messagesDiv.scrollHeight<=messagesDiv.clientHeight&&hasMore){await loadMessages(true);};
     await firebase.onNew("ribbits",async()=>{
         const wasAtBottom=messagesDiv.scrollTop+messagesDiv.clientHeight>=messagesDiv.scrollHeight-10;
         if(wasAtBottom){await loadMessages();};
     });
+    scrollAmount=0;
+    while(messagesDiv.scrollHeight<=messagesDiv.clientHeight&&hasMore){
+        await loadMessages(true);
+        scrollAmount+=1;
+        if(scrollAmount>10){alert("why is your screen so tall ur so weird");break;};
+    };
 };
