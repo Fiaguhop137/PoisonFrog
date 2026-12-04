@@ -1,36 +1,46 @@
 import * as firebase from "./firebase.js";
 import * as dom from "./dom.js";
+// im pretty sure you can declare variables in one line but im too lazy to google it
 const PAGE_SIZE=20;
 let cursor=null;
 let loading=false;
 let hasMore=true;
-let sendButton,messageText,messagesDiv,unNullify=[];
+// im not a hypocrit okay i know you can empty declare them i just wasnt sure if you could also assign them in the same line
+let sendButton,messageText,messagesDiv;
 let cachedAuthorNames={};
+// this function, called displayMessages, DISPLAYS MESSAGES. revolutionary, i know
 export async function displayMessages(items){
     const fragment=document.createDocumentFragment();
     let previousMessage=null;
     let oldSmallEl=null;
+    // whats the difference between for and forEach? i dont know, but forEach doesnt work with await so im using for. also i like for better anyway its more normal feeling
     for(const message of items){
         const div=document.createElement("div");
-        const authorId=message.author.trim();
+        const authorId=String(message.author??"").trim();
         let sameAuthor=false;
         let closeTimes=false;
         let sameMessage=false;
         const messageText=message.message;
         if(previousMessage){
-            sameAuthor=previousMessage&&authorId===previousMessage.author;
-            closeTimes=message.timestamp&&previousMessage&&previousMessage.timestamp&&(message.timestamp.toDate()-previousMessage.timestamp.toDate()<=1*60*1000||new Date()-previousMessage.timestamp.toDate()<=1*60*1000);
+            sameAuthor=previousMessage&&authorId.trim()===previousMessage.author.trim();
+            closeTimes=message.timestamp!==null&&previousMessage!==null&&previousMessage.timestamp!==null&&message?.timestamp?.toMillis()-previousMessage?.timestamp?.toMillis()<=1*60*1000;
+            closeTimes=closeTimes||new Date()-previousMessage?.timestamp?.toMillis()<=1*60*1000;
             const previousText=previousMessage.message;
             sameMessage=previousMessage&&messageText.trim()===previousText.trim();
         }
+        // this is to check if this message and last message are similar enough that we should group them
         if(!sameAuthor||!closeTimes){
             if(authorId){
                 let authorName=authorId;
                 if(cachedAuthorNames[authorName]){authorName=cachedAuthorNames[authorName];}
                 else{
-                    await firebase.read(`frogs/${authorName}`).then(userData=>{
-                        if(userData&&userData.username){authorName=userData.username};
-                    }).catch(error=>console.error("Error fetching user data:",error));
+                    // i lowkey forgot why i added this it shaves off like literally .2 attoseconds
+                    // i think its to save api requests or smth
+                    try{
+                        const userData=await firebase.read(`frogs/${authorId}`);
+                        if(userData?.username){authorName=userData.username;};
+                    }
+                    catch(error){console.error("Error fetching user data:",error);}
                     cachedAuthorNames[authorId]=authorName;
                 }
                 // is this excessive? yes. should i change it? perhaps. will i change it? no. do i enjoy being difficult? most certainly. 
@@ -84,6 +94,7 @@ export async function sendMessage(message,place){
         await firebase.write(place,{
             author:user.uid,
             message:message,
+            // a (wait for it) TIMESTAMP! (the timestamp kind)
             timestamp:firebase.getTimestamp()
         });
         console.log("Message sent successfully:",message);
