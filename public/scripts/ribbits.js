@@ -4,21 +4,25 @@ const PAGE_SIZE=20;
 let cursor=null;
 let loading=false;
 let hasMore=true;
-let sendButton,messageText,messagesDiv;
+let sendButton,messageText,messagesDiv,unNullify=[];
 let cachedAuthorNames={};
-export async function displayMessages(items,messagesDiv,prepend=false){
+export async function displayMessages(items){
     const fragment=document.createDocumentFragment();
     let previousMessage=null;
     let oldSmallEl=null;
     for(const message of items){
         const div=document.createElement("div");
-        const time=message.timestamp?.toDate?.().toLocaleString([],{dateStyle:'short',timeStyle:'short'})??"now";
-        const authorId=typeof message.author==="string"?message.author.trim():"";
-        const sameAuthor=previousMessage&&authorId===previousMessage.author;
-        const closeTimes=previousMessage&&previousMessage.timestamp&&message.timestamp&&message.timestamp.toDate()-previousMessage.timestamp.toDate()<=1*60*1000;
-        const messageText=typeof message.message==="string"?message.message:"";
-        const previousText=typeof previousMessage?.message==="string"?previousMessage.message:"";
-        const sameMessage=previousMessage&&messageText.trim()===previousText.trim();
+        const authorId=message.author.trim();
+        let sameAuthor=false;
+        let closeTimes=false;
+        let sameMessage=false;
+        const messageText=message.message;
+        if(previousMessage){
+            sameAuthor=previousMessage&&authorId===previousMessage.author;
+            closeTimes=message.timestamp&&previousMessage&&previousMessage.timestamp&&(message.timestamp.toDate()-previousMessage.timestamp.toDate()<=1*60*1000||new Date()-previousMessage.timestamp.toDate()<=1*60*1000);
+            const previousText=previousMessage.message;
+            sameMessage=previousMessage&&messageText.trim()===previousText.trim();
+        }
         if(!sameAuthor||!closeTimes){
             if(authorId){
                 let authorName=authorId;
@@ -29,16 +33,20 @@ export async function displayMessages(items,messagesDiv,prepend=false){
                     }).catch(error=>console.error("Error fetching user data:",error));
                     cachedAuthorNames[authorId]=authorName;
                 }
+                // is this excessive? yes. should i change it? perhaps. will i change it? no. do i enjoy being difficult? most certainly. 
                 dom.safeElementAdd(div,"span","",(authorName||"null"),"authorName");
-                dom.safeElementAdd(div,"small","",time,"timestamp");
+                const timestampEl=dom.safeElementAdd(div,"small","",null,"timestamp");
+                timestampEl.textContent=message.timestamp?.toDate?.().toLocaleString([],{dateStyle:'short',timeStyle:'short'})??"";
+                if(timestampEl.textContent===""){timestampEl.textContent=new Date().toLocaleString([],{dateStyle:'short',timeStyle:'short'});};
+                // okay the other ones were reasonable but this one has no excuse. im literally trying to prevent xss on a hardcoded line break
                 dom.safeElementAdd(div,"br","","");
             };
         };
         if(sameMessage&&oldSmallEl&&sameAuthor&&closeTimes){
-            if(oldSmallEl.textContent.startsWith("(x")){
-                const count=parseInt(oldSmallEl.textContent.slice(2,-1));
-                oldSmallEl.textContent=`(x${count+1})`;
-            }
+            const oldContent=oldSmallEl.textContent;
+            // update the count in the small element if it already exists
+            if(oldContent.startsWith("(x")&&oldContent.endsWith(")")&&oldContent.length>3){oldSmallEl.textContent=`(x${parseInt(oldSmallEl.textContent.slice(2,-1))+1})`;}
+            // otherwise create a new small element with (x2)
             else{oldSmallEl.textContent="(x2)";}
         }else{
             dom.safeElementAdd(div,"span","",messageText,"message");
@@ -47,8 +55,7 @@ export async function displayMessages(items,messagesDiv,prepend=false){
         fragment.appendChild(div);
         previousMessage=message;
     };
-    if(prepend){messagesDiv.prepend(fragment);}
-    else{messagesDiv.appendChild(fragment);};
+    return fragment;
 };
 export async function loadMessages(older=false){
     if(loading||(!hasMore&&older))return;
@@ -57,7 +64,9 @@ export async function loadMessages(older=false){
     try{
         const page=await firebase.getReadable("ribbits",PAGE_SIZE,older?cursor:null);
         if(!older){messagesDiv.replaceChildren();};
-        await displayMessages(page.items.reverse(),messagesDiv,older);
+        const newFragment=await displayMessages(page.items.reverse());
+        if(older){messagesDiv.prepend(newFragment);}
+        else{messagesDiv.appendChild(newFragment);};
         cursor=page.nextCursor;
         hasMore=!!cursor;
         if(older){messagesDiv.scrollTop=messagesDiv.scrollHeight-previousScrollHeight;}
@@ -78,7 +87,6 @@ export async function sendMessage(message,place){
             timestamp:firebase.getTimestamp()
         });
         console.log("Message sent successfully:",message);
-        await loadMessages();
     }
     catch(error){console.error("Error sending message:",error);}
     finally{sendButton.disabled=false;};
@@ -99,5 +107,8 @@ export async function load(){
     });
     await loadMessages();
     while(messagesDiv.scrollHeight<=messagesDiv.clientHeight&&hasMore){await loadMessages(true);};
-    await firebase.onNew("ribbits",async()=>{if(messagesDiv.scrollTop+messagesDiv.clientHeight>=messagesDiv.scrollHeight-10){await loadMessages();};});
+    await firebase.onNew("ribbits",async()=>{
+        const wasAtBottom=messagesDiv.scrollTop+messagesDiv.clientHeight>=messagesDiv.scrollHeight-10;
+        if(wasAtBottom){await loadMessages();};
+    });
 };

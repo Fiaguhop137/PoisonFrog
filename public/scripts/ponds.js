@@ -3,6 +3,7 @@ import * as firebase from "./firebase.js";
 import * as sidebar from "./sidebar.js";
 import * as dom from "./dom.js";
 export async function showPond(pondId,container){
+    container.innerHTML="";
     const pondsDiv=document.getElementById("ponds");
     if(!pondsDiv){console.error("Ponds div not found");return;}
     const pond=await firebase.read(`ponds/${pondId}`);

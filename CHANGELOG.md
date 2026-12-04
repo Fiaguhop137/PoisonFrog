@@ -40,3 +40,6 @@
  - 1f89a-2026.11.30-12.47.41-0500: added a LOT of style stuff and i know i said i wasnt gonna do this but like i wanted it to look nice and this was easy
  - 1f89a-2026.11.30-18.13.59-0500: did a bunch of css so now it actually looks like a functional app or smth
  - 1f89a-2026.11.30-19.50.25-0500: css is hard. almost harder than cpp
+ - 1f89a-2026.12.03-20.33.55-0500: uh i came back after a 5 day break cuz i have school and shit but i fixed the pond mitosis issue and i think i got the flickering
+ - 1f89a-2026.12.03-20.43.32-0500: nvm i didnt get the flickering i just broke it worse instead
+ - 1f89a-2026.12.04-07.58.20-0500: okay i didnt fix the flickering but i fixed the "now" messages
