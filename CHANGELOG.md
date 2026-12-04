@@ -43,3 +43,4 @@
  - 1f89a-2026.12.03-20.33.55-0500: uh i came back after a 5 day break cuz i have school and shit but i fixed the pond mitosis issue and i think i got the flickering
  - 1f89a-2026.12.03-20.43.32-0500: nvm i didnt get the flickering i just broke it worse instead
  - 1f89a-2026.12.04-07.58.20-0500: okay i didnt fix the flickering but i fixed the "now" messages
+ - 1f89a-2026.12.04-18.26.05-0500: i deleted to_do.md because its literally useless
