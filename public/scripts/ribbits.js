@@ -73,8 +73,10 @@ export async function loadMessages(older=false){
     loading=true;
     const previousScrollHeight=messagesDiv.scrollHeight;
     try{
-        const page=await firebase.getReadable("ribbits",PAGE_SIZE*(scrollAmount+1),older?cursor:null);
-        if(!messagesDiv.scrollHeight>=messagesDiv.clientHeight){scrollAmount+=1;};
+        // so basically load more if this is the first page so it creates the scroll bar but not on later ones cuz you only need it the first time
+        const page=await firebase.getReadable("ribbits",PAGE_SIZE*((older?0:scrollAmount)+1),older?cursor:null);
+        if(messagesDiv.scrollHeight<=messagesDiv.clientHeight){scrollAmount+=1;};
+        // this is awaited so if you put it after the messagesDiv update itll flicker and this somehow took me 3 days to figure out
         const newFragment=await displayMessages(page.items.reverse());
         if(older){messagesDiv.prepend(newFragment);}
         else{messagesDiv.replaceChildren(newFragment);};

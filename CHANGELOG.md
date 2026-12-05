@@ -45,3 +45,4 @@
  - 1f89a-2026.12.04-07.58.20-0500: okay i didnt fix the flickering but i fixed the "now" messages
  - 1f89a-2026.12.04-18.26.05-0500: i deleted to_do.md because its literally useless
  - 1f89a-2026.12.04-18.47.25-0500: fixed the flickering
+ - 1f89a-2026.12.04-20.51.06-0500: "bug fixes and improvments" - every dev ever
