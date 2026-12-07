@@ -46,3 +46,4 @@
  - 1f89a-2026.12.04-18.26.05-0500: i deleted to_do.md because its literally useless
  - 1f89a-2026.12.04-18.47.25-0500: fixed the flickering
  - 1f89a-2026.12.04-20.51.06-0500: "bug fixes and improvments" - every dev ever
+ - 1f89a-2026.12.05-17.37.11-0500: adressing all bugs and non-features: WAIFU(working as intended fuck you)
