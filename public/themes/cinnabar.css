@@ -4,6 +4,7 @@
     --bg-container:#f5c6d1;
     --bg-button:#edbac6;
     --bg-button-hover:#e0a9b7;
+    --border:#3f221e;
 }
 @media(prefers-color-scheme:dark){
     :root{
@@ -12,5 +13,6 @@
         --bg-container:#5c2b3a;
         --bg-button:#693343;
         --bg-button-hover:#7a3f4b;
+        --border:#f5c6d1;
     }
 }

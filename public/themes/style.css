@@ -178,9 +178,27 @@ p, span, small, h1, pre, code {
     grid-row: 4;
     width: 100%;
     min-width: 0;
+    background-color: var(--bg-container);
+    flex: 1;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s ease;
+    border-radius: 8px;
+    outline: none;
+    padding: 10px 14px;
 }
 #send {
     grid-column: 3;
     grid-row: 4;
     padding: 0 20px;
+    background-color: var(--frog_green);
+    color: var(--white);
+    border: 1px solid var(--poison_purple);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+#ribbit:focus {
+  border-color: var(--frog_green);
 }
