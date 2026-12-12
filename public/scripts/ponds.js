@@ -2,24 +2,21 @@ import * as login from "./login.js";
 import * as firebase from "./firebase.js";
 import * as sidebar from "./sidebar.js";
 import * as dom from "./dom.js";
+import * as lilypads from "./lilypads.js";
 export async function showPond(pondId,container){
     container.innerHTML="";
     const pondsDiv=document.getElementById("ponds");
     if(!pondsDiv){console.error("Ponds div not found");return;}
     const pond=await firebase.read(`ponds/${pondId}`);
     const waterlilies=await firebase.readCollection(`ponds/${pondId}/waterlilies`);
-    const lilyPads=await firebase.readCollection(`ponds/${pondId}/lilyPads`);
     if(!pond){console.error("Pond not found");return;}
     const isLotus=(await login.getCurrentUser()).uid===pond.lotus;
     if(isLotus){console.log("User is the lotus of this pond");}
     const pondDetailsDiv=dom.safeElementAdd(container,"div","pondDetails","");
     dom.safeElementAdd(pondDetailsDiv,"h2","",pond.name);
     dom.safeElementAdd(pondDetailsDiv,"button","viewWaterlilies",`${waterlilies.length||"No"} Waterlilies`);
-    dom.safeElementAdd(pondDetailsDiv,"p","",`Waterlilies: ${waterlilies.length||"No"}`);
     if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","addWaterlily","Add Waterlily");};
-    dom.safeElementAdd(pondDetailsDiv,"p","",`Lily Pads: ${lilyPads?.length||"No"}`);
-    if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","addLilyPad","Add Lily Pad");}
-    for(const lilyPad of lilyPads||[]){dom.safeElementAdd(pondDetailsDiv,"button",lilyPad.id,lilyPad.name,"lilyPad");}
+    await lilypads.load(pondId,container,pondDetailsDiv,pond,isLotus,showPond);
     if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","deletePond","Delete Pond");}
     dom.safeElementAdd(pondDetailsDiv,"button","backToPonds","Back to Ponds");
     const viewWaterliliesButton=document.getElementById("viewWaterlilies");
@@ -47,55 +44,6 @@ export async function showPond(pondId,container){
         const addWaterlilyButton=document.getElementById("addWaterlily");
         //lowkey too lazy rn do this later
     }catch(e){console.log("Not lotus, skipping addWaterlily button setup.");};
-    try{
-        const addLilyPadButton=document.getElementById("addLilyPad");
-        addLilyPadButton.addEventListener("click",async()=>{
-            const lilyPadCreationDialog=document.createElement("dialog");
-            dom.safeElementAdd(lilyPadCreationDialog,"h2","",`Add a new Lily Pad to ${pond.name}`);
-            dom.safeElementAdd(lilyPadCreationDialog,"input","lilyPadName","","");
-            dom.safeElementAdd(lilyPadCreationDialog,"button","create","Create");
-            dom.safeElementAdd(lilyPadCreationDialog,"button","close","Cancel");
-            dom.safeElementAdd(lilyPadCreationDialog,"p","errorMessage","","error");
-            dom.safeElementAdd(lilyPadCreationDialog,"p","successMessage","","success");
-            dom.addCloseEventListener(lilyPadCreationDialog);
-            document.body.appendChild(lilyPadCreationDialog);
-            const createButton=lilyPadCreationDialog.querySelector("#create");
-            createButton.addEventListener("click",async()=>{
-                createButton.disabled=true;
-                const lilyPadName=lilyPadCreationDialog.querySelector("#lilyPadName").value.trim();
-                if(!lilyPadName){
-                    const errorMessage=lilyPadCreationDialog.querySelector("#errorMessage");
-                    errorMessage.textContent="Lily Pad name cannot be empty.";
-                    createButton.disabled=false;
-                    return;
-                };
-                if(lilyPadName.length>64){
-                    const errorMessage=lilyPadCreationDialog.querySelector("#errorMessage");
-                    errorMessage.textContent="Lily Pad name cannot exceed 64 characters.";
-                    createButton.disabled=false;
-                    return;
-                };
-                try{
-                    await firebase.write(`ponds/${pondId}/lilyPads`,{
-                        name:lilyPadName,
-                        createdAt:firebase.getTimestamp()
-                    });
-                    console.log("Lily Pad created successfully:",lilyPadName);
-                    const errorMessage=lilyPadCreationDialog.querySelector("#errorMessage");
-                    errorMessage.textContent="";
-                    const successMessage=lilyPadCreationDialog.querySelector("#successMessage");
-                    successMessage.textContent=`Lily Pad created successfully!`;
-                    lilyPadCreationDialog.close();
-                    lilyPadCreationDialog.remove();
-                    await showPond(pondId,container);
-                }catch(error){
-                    console.error("Error creating Lily Pad:",error);
-                    createButton.disabled=false;
-                };
-            });
-            lilyPadCreationDialog.showModal();
-        });
-    }catch(e){console.log("Not lotus, skipping addLilyPad button setup.");};
     const backButton=document.getElementById("backToPonds");
     backButton.addEventListener("click",()=>sidebar.load());
 };
@@ -147,10 +95,14 @@ export async function load(container){
                 return;
             };
             try{
-                await firebase.write("ponds",{
+                const pondId=await firebase.write("ponds",{
                     name:pondName,
                     createdAt:firebase.getTimestamp(),
                     lotus:(await login.getCurrentUser()).uid
+                });
+                await firebase.write(`ponds/${pondId}/waterLilies`,{
+                    waterLily:(await login.getCurrentUser()).uid,
+                    joinedAt:firebase.getTimestamp()
                 });
                 const errorMessage=pondCreationDialog.querySelector("#errorMessage");
                 errorMessage.textContent="";

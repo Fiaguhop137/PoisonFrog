@@ -54,8 +54,8 @@ service cloud.firestore {
           && (
             resource.data.lotus == request.auth.uid
             || (
-              resource.data.keys().hasAll(['waterlilies'])
-              && request.auth.uid in resource.data.waterlilies
+              resource.data.keys().hasAll(['waterLilies'])
+              && request.auth.uid in resource.data.waterLilies
             )
           );
       }
@@ -66,8 +66,8 @@ service cloud.firestore {
           && (
             pond.lotus == request.auth.uid
             || (
-              pond.keys().hasAll(['waterlilies'])
-              && request.auth.uid in pond.waterlilies
+              pond.keys().hasAll(['waterLilies'])
+              && request.auth.uid in pond.waterLilies
             )
           );
       }
@@ -118,7 +118,7 @@ service cloud.firestore {
           && request.resource.data.createdAt == request.time;
       }
 
-      match /waterlilies/{waterlilyId} {
+      match /waterLilies/{waterlilyId} {
         allow read: if canAccessPond();
       }
     }
