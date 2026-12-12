@@ -210,3 +210,9 @@ p, span, small, h1, pre, code {
     font-weight: 600;
     cursor: pointer;
 }
+.lotusIcon {
+    width: 16px;
+    height: 16px;
+    margin-left: 4px;
+    padding-top: 4px;
+}

@@ -33,8 +33,16 @@ export async function showPond(pondId,container){
             waterLiliesList.appendChild(noWaterLiliesMessage);
         }
         waterLilies.forEach(async (waterLily)=>{
+            const frogName=await firebase.getUserById(waterLily.waterLily);
             const waterLilyElement=document.createElement("p");
-            waterLilyElement.textContent=await firebase.getUserById(waterLily.waterLily);
+            waterLilyElement.textContent=frogName;
+            if(waterLily.waterLily===pond.lotus){
+                const lotusElement=document.createElement("img");
+                lotusElement.src="assets/lotus.svg";
+                lotusElement.alt="Lotus";
+                lotusElement.classList.add("lotusIcon");
+                waterLilyElement.appendChild(lotusElement); 
+            }
             waterLiliesList.appendChild(waterLilyElement);
         });
         dom.addCloseEventListener(waterLiliesDialog);
