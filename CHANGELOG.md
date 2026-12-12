@@ -52,3 +52,5 @@
  - 1f89a-2026.12.11-19.36.18-0500: added loti to waterlilies because even if your a lotus your still a waterlily
  - 1f89a-2026.12.11-21.39.26-0500: used svgo on lotus.svg
  - 1f89a-2026.12.12-10.35.24-0500: added lotus.svg to waterlily screen to show pond lotus
+ - 1f89a-2026.12.12-15.32.11-0500: so i was working on ponds and got distracted and fully reorganized the css instead
+ - 1f89a-2026.12.12-16.41.14-0500: im pretty sure ponds work now but not 100% sure

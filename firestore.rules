@@ -116,6 +116,28 @@ service cloud.firestore {
           && request.resource.data.name.size() <= 64
           && request.resource.data.name == request.resource.data.name.trim()
           && request.resource.data.createdAt == request.time;
+
+        match /ribbits/{ribbitId} {
+          allow read: if canAccessPond();
+
+          allow create: if canAccessPond()
+            && request.resource.data.keys().hasAll([
+              'author', 'message', 'timestamp'
+            ])
+            && request.resource.data.keys().hasOnly([
+              'author', 'message', 'timestamp'
+            ])
+            && request.resource.data.author == request.auth.uid
+            && request.resource.data.message is string
+            && request.resource.data.message.size() > 0
+            && request.resource.data.message.size() <= 10000
+            && request.resource.data.timestamp == request.time;
+
+          allow update: if false;
+
+          allow delete: if canAccessPond()
+            && resource.data.author == request.auth.uid;
+        }
       }
 
       match /waterLilies/{waterLilyId} {

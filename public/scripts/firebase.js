@@ -98,7 +98,8 @@ export async function getUserById(uid){
         }
         catch(error){console.error("Error fetching user data:",error);}
     }
-    cachedAuthorNames[uid]=authorName;
+    //dont save if it just returned the uid. in the off chance the user named themselves after their uid then the user is an idiot
+    if(uid!==authorName){cachedAuthorNames[uid]=authorName;};
     return authorName;
 };
 export function generateId(){return doc(collection(database,"temp")).id;};

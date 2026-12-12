@@ -1,214 +1,213 @@
 :root {
     --poisonPurple: #821896;
     --frogGreen: #65f258;
-    --white:#fff;
-    --black:#000;
+    --white: #fff;
+    --black: #000;
 }
-@media(prefers-color-scheme:dark) {
+@media (prefers-color-scheme: dark) {
     :root {
-        --white:#000;
-        --black:#fff;
+        --white: #000;
+        --black: #fff;
     }
-}
-.authorName, .message {
-    margin-right: 5px;
 }
 * {
     box-sizing: border-box;
 }
-html, body {
-    margin: 0;
-    height: 100%;
-}
 body {
+    margin: 0;
     background-color: var(--bg);
 }
-p, span, small, h1, pre, code {
+p,span,small,h1,pre,code {
     color: var(--black);
-}
-#body:has(#loginBox):has(#registerBox) {
-    display: flex;
-    gap: 20px;
-    flex-direction: column;
-    align-items: center;
-}
-#loginBox, #registerBox {
-    width: 240px;
-    height: 33%;
-    border: 3px solid var(--black);
-    border-radius: 8px;
-    background-color: var(--bgContainer);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-#body:has(#loginBox):has(#registerBox) input {
-    width: 60%;
-    height: 30px;
-    border-radius: 4px;
-    border: 1px solid var(--black);
-    background-color: var(--bg);
-    color: var(--black);
-    margin-bottom: 10px;
-}
-#body:has(#loginBox):has(#registerBox) button {
-    width: 60%;
-    height: 30px;
-    border-radius: 4px;
-    border: 1px solid var(--black);
-    background-color: var(--bg);
-    color: var(--black);
-    cursor: pointer;
 }
 #body {
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr) auto;
-    grid-template-rows: auto auto minmax(0, 1fr) 64px;
+    grid-template-rows: auto minmax(0, 1fr);
     gap: 12px;
-    padding: 12px;
     height: 100dvh;
+    padding: 12px;
+}
+#body > :is(h1, p) {
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
 }
 #body > h1 {
     grid-column: 1;
-    grid-row: 1;
-    margin: 0;
-    align-self: center;
 }
 #body > p {
     grid-column: 2 / 4;
-    grid-row: 1;
-    margin: 0;
-    align-self: center;
+}
+#body:has(#loginBox):has(#registerBox),
+#loginBox,
+#registerBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#body:has(#loginBox):has(#registerBox) {
+    gap: 20px;
+}
+#loginBox,
+#registerBox {
+    width: 240px;
+    height: 33%;
+    min-height: 200px;
+    border: 3px solid var(--black);
+    border-radius: 8px;
+    background-color: var(--bgContainer);
+}
+#body:has(#loginBox):has(#registerBox) :is(input, button) {
+    width: 60%;
+    height: 30px;
+    border: 1px solid var(--black);
+    border-radius: 4px;
+    background-color: var(--bg);
+    color: var(--black);
+}
+#body:has(#loginBox):has(#registerBox) input {
+    margin-bottom: 10px;
+}
+#sidebar,
+#ponds,
+#msgs {
+    min-height: 0;
+    overflow-y: auto;
 }
 #sidebar {
     grid-column: 1;
-    grid-row: 2 / 5;
+    grid-row: 2;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    overflow-y: auto;
-    min-height: 0;
-    border-right: 1px solid var(--black);
     padding-right: 12px;
-}
-#ponds {
-    grid-column: 1;
-    grid-row: 2;
-    overflow-y: auto;
-    min-height: 0;
-}
-.pond {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-    padding: 10px 22px;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1;
-    cursor: pointer;
-    user-select: none;
-    border: 1px solid var(--black);
-    color: var(--black);
-    background-color: var(--bgButton);
-}
-#logout, #settings {
-    border-radius: 50%;
-    font-size: 0;
-    aspect-ratio: 1;
-    display: inline-grid;
-    place-items: center;
-    padding: 0;
-}
-.pond:hover, #createPond:hover, #logout:hover, #settings:hover {
-    background-color: var(--bgButtonHover);
-}
-#createPond {
-    border-radius: 9999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    line-height: 1;
-    cursor: pointer;
-    user-select: none;
-    border: 1px solid var(--black);
-    width: 100%;
-    margin-top: 12px;
-    padding: 6px;
-    color: var(--black);
-    background-color: var(--bgButton);
-}
-#createPond::before {
-    content: "+";
-    font-size: 24px;
-    display: flex;
-    align-items: center;
-    line-height: 1;
+    border-right: 1px solid var(--black);
 }
 #userInfo {
-    grid-column: 1;
     margin-top: auto;
     border-top: 1px solid var(--black);
 }
-#logout, #settings {
-    width: 24px;
-}
-#logout::before {
-    content: "⏻";
-    font-size: 16px;
-    line-height: 1;
-}
-#settings::before {
-    content: "⚙";
-    font-size: 16px;
-    line-height: 1;
-}
 #ribbits {
-    grid-column: 2 / 4;
-    grid-row: 2 / 4;
-    overflow-y: auto;
-    min-height: 0;
+    grid-column: 2;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 12px;
+}
+#msgs {
+    grid-column: 1 / 3;
+    grid-row: 1;
     min-width: 0;
+}
+#pondTitle {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+.authorName {
+    margin-right: 5px;
+    margin-top: 5px;
+    display: inline-block;
+}
+.message {
+    margin-right: 5px;
 }
 #ribbit {
-    grid-column: 2;
-    grid-row: 4;
+    grid-column: 1;
+    grid-row: 2;
     width: 100%;
-    min-width: 0;
-    background-color: var(--bgContainer);
-    flex: 1;
-    color: var(--textPrimary);
+    padding: 10px 14px;
     border: 1px solid var(--border);
-    transition: border-color 0.2s ease;
     border-radius: 8px;
     outline: none;
-    padding: 10px 14px;
-}
-#send {
-    grid-column: 3;
-    grid-row: 4;
-    background-color: var(--frogGreen);
-    color: var(--white);
-    border: 1px solid var(--poisonPurple);
-    border-radius: 8px;
-    padding: 10px 16px;
-    font-weight: 600;
-    cursor: pointer;
+    background-color: var(--bgContainer);
+    color: var(--textPrimary);
+    transition: border-color 0.2s ease;
+    border-color: var(--border);
 }
 #ribbit:focus {
     border-color: var(--frogGreen);
 }
+#body:has(#loginBox):has(#registerBox) button,
+#send,
+#viewWaterLilies,
+.pond,
+#createPond,
+#logout,
+#settings {
+    cursor: pointer;
+}
+#send,
 #viewWaterLilies {
-    grid-column: 3;
     grid-row: 2;
-    background-color: var(--frogGreen);
-    color: var(--white);
+    padding: 10px 16px;
     border: 1px solid var(--poisonPurple);
     border-radius: 8px;
-    padding: 10px 16px;
     font-weight: 600;
-    cursor: pointer;
+    background-color: var(--frogGreen);
+    color: var(--white);
+}
+#send {
+    grid-column: 2;
+}
+#viewWaterLilies {
+    grid-column: 3;
+    align-self: start;
+}
+.pond,
+#createPond {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--black);
+    border-radius: 9999px;
+    line-height: 1;
+    background-color: var(--bgButton);
+    color: var(--black);
+    user-select: none;
+}
+.pond {
+    padding: 10px 22px;
+    font-size: 16px;
+    font-weight: 600;
+}
+#createPond {
+    gap: 6px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 6px;
+}
+#createPond::before {
+    content: "+";
+    font-size: 24px;
+}
+#logout,
+#settings {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+}
+#logout::before,
+#settings::before {
+    font-size: 16px;
+}
+#logout::before {
+    content: "⏻";
+}
+#settings::before {
+    content: "⚙";
+}
+.pond:hover,
+#createPond:hover,
+#logout:hover,
+#settings:hover {
+    background-color: var(--bgButtonHover);
 }
 .lotusIcon {
     width: 16px;

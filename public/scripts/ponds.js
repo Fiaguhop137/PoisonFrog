@@ -13,8 +13,8 @@ export async function showPond(pondId,container){
     const isLotus=(await login.getCurrentUser()).uid===pond.lotus;
     if(isLotus){console.log("User is the lotus of this pond");}
     const pondDetailsDiv=dom.safeElementAdd(container,"div","pondDetails","");
-    dom.safeElementAdd(pondDetailsDiv,"h2","",pond.name);
-    dom.safeElementAdd(pondDetailsDiv,"button","viewWaterLilies",`${waterLilies.length||"No"} Waterlilies`);
+    dom.safeElementAdd(pondDetailsDiv,"div","pondName",pond.name);
+    dom.safeElementAdd(pondDetailsDiv,"button","viewWaterLilies",`${waterLilies.length} Waterlil${waterLilies.length===1?"y":"ies"}`);
     if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","addWaterLily","Add Waterlily");};
     await lilyPads.load(pondId,container,pondDetailsDiv,pond,isLotus,showPond);
     if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","deletePond","Delete Pond");}
@@ -25,14 +25,8 @@ export async function showPond(pondId,container){
         dom.safeElementAdd(waterLiliesDialog,"h2","",`Waterlilies in ${pond.name}`);
         dom.safeElementAdd(waterLiliesDialog,"div","waterLiliesList","");
         dom.safeElementAdd(waterLiliesDialog,"button","close","Close");
-        document.body.appendChild(waterLiliesDialog);
         const waterLiliesList=waterLiliesDialog.querySelector("#waterLiliesList");
-        if(waterLilies.length===0){
-            const noWaterLiliesMessage=document.createElement("p");
-            noWaterLiliesMessage.textContent="No waterlilies in this pond.";
-            waterLiliesList.appendChild(noWaterLiliesMessage);
-        }
-        waterLilies.forEach(async (waterLily)=>{
+        const waterLilyElements=await Promise.all(waterLilies.map(async (waterLily)=>{
             const frogName=await firebase.getUserById(waterLily.waterLily);
             const waterLilyElement=document.createElement("p");
             waterLilyElement.textContent=frogName;
@@ -43,8 +37,10 @@ export async function showPond(pondId,container){
                 lotusElement.classList.add("lotusIcon");
                 waterLilyElement.appendChild(lotusElement); 
             }
-            waterLiliesList.appendChild(waterLilyElement);
-        });
+            return waterLilyElement;
+        }));
+        waterLilyElements.forEach(waterLilyElement=>waterLiliesList.appendChild(waterLilyElement));
+        document.body.appendChild(waterLiliesDialog);
         dom.addCloseEventListener(waterLiliesDialog);
         waterLiliesDialog.showModal();
     });

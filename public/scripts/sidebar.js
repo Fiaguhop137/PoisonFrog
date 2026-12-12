@@ -7,11 +7,12 @@ export async function load(){
     sidebar.innerHTML=`
         <div id="ponds"></div>
         <div id="userInfo">
-            <p id="username">${user?.displayName||"Not logged in"}</p>
+            <p id="username"></p>
             <button id="logout">Logout</button>
             <button id="settings">Settings</button>
         </div>
     `;
+    document.getElementById("username").textContent=user?.displayName||"Not logged in";
     const pondsDiv=document.getElementById("ponds");
     try{
         await ponds.load(pondsDiv);

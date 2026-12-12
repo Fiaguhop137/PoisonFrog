@@ -1,10 +1,16 @@
 import * as firebase from "./firebase.js";
 import * as dom from "./dom.js";
+import * as ribbits from "./ribbits.js";
 export async function load(pondId,container,pondDetailsDiv,pond,isLotus,showPond){
     const lilyPads=await firebase.readCollection(`ponds/${pondId}/lilyPads`);
     dom.safeElementAdd(pondDetailsDiv,"p","",`Lilypads: ${lilyPads?.length||"No"}`);
     if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","addLilyPad","Add Lilypad");}
-    for(const lilyPad of lilyPads||[]){dom.safeElementAdd(pondDetailsDiv,"button",lilyPad.id,lilyPad.name,"lilyPad");}
+    for(const lilyPad of lilyPads||[]){
+        const lilyPadButton=dom.safeElementAdd(pondDetailsDiv,"button",lilyPad.id,lilyPad.name,"lilyPad");
+        lilyPadButton.addEventListener("click",async()=>{
+            await ribbits.load(pondId,lilyPad.id);
+        });
+    };
     try{
         const addLilyPadButton=document.getElementById("addLilyPad");
         addLilyPadButton.addEventListener("click",async()=>{
