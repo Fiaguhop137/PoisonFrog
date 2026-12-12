@@ -9,7 +9,7 @@ const firebaseConfig = {
   appId: "1:245881766424:web:da21c28d7d7badfbe7396d",
   measurementId: "G-6D5YC79V1S"
 };
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 // Okay everything after this is my code. I don't know what the above does, but it works. Don't touch it
 // Looking back, why did I capitalize my comments AND use proper grammer? Shame on you, past me. You are a disgrace to bad spellers everywhere. 
 import {getFirestore,doc,collection,getDoc,getDocs,addDoc,setDoc,updateDoc,serverTimestamp,query,orderBy,limit,startAfter,documentId,where,onSnapshot} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
@@ -39,7 +39,7 @@ export function load(){
     database=getFirestore(app);
     auth=getAuth(app);
     console.log("Firebase loaded");
-    return [app,database];
+    return [database,auth];
 };
 export async function onNew(path,callback){
     const constraints=[orderBy("timestamp","desc"),orderBy(documentId()),limit(1)];

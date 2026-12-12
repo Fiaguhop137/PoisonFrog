@@ -108,7 +108,6 @@ p, span, small, h1, pre, code {
     line-height: 1;
     cursor: pointer;
     user-select: none;
-    box-sizing: border-box;
     border: 1px solid var(--black);
     color: var(--black);
     background-color: var(--bgButton);
@@ -133,7 +132,6 @@ p, span, small, h1, pre, code {
     line-height: 1;
     cursor: pointer;
     user-select: none;
-    box-sizing: border-box;
     border: 1px solid var(--black);
     width: 100%;
     margin-top: 12px;
@@ -190,7 +188,6 @@ p, span, small, h1, pre, code {
 #send {
     grid-column: 3;
     grid-row: 4;
-    padding: 0 20px;
     background-color: var(--frogGreen);
     color: var(--white);
     border: 1px solid var(--poisonPurple);
@@ -205,7 +202,6 @@ p, span, small, h1, pre, code {
 #viewWaterLilies {
     grid-column: 3;
     grid-row: 2;
-    padding: 0 20px;
     background-color: var(--frogGreen);
     color: var(--white);
     border: 1px solid var(--poisonPurple);
