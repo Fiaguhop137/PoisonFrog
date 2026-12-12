@@ -25,7 +25,7 @@ export async function getMyPonds(uid){
     }
     catch(error){console.error("Error fetching owned ponds:",error);}
     try{
-        const joined=await getDocs(query(ponds,where("waterlilies","array-contains",uid)));
+        const joined=await getDocs(query(ponds,where("waterLilies","array-contains",uid)));
         joined.forEach(doc=>results.set(doc.id,doc));
     }
     catch(error){console.error("Error fetching joined ponds:",error);}

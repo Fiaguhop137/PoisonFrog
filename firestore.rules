@@ -120,6 +120,17 @@ service cloud.firestore {
 
       match /waterLilies/{waterlilyId} {
         allow read: if canAccessPond();
+
+        allow create: if signedIn()
+          && get(/databases/$(database)/documents/ponds/$(pondId)).data.lotus == request.auth.uid
+          && request.resource.data.keys().hasAll([
+            'waterLily', 'joinedAt'
+          ])
+          && request.resource.data.keys().hasOnly([
+            'waterLily', 'joinedAt'
+          ])
+          && request.resource.data.waterLily == request.auth.uid
+          && request.resource.data.joinedAt == request.time;
       }
     }
   }
