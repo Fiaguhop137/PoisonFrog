@@ -16,6 +16,7 @@ import {getFirestore,doc,collection,getDoc,getDocs,addDoc,setDoc,updateDoc,serve
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 let database;
 let auth;
+let cachedAuthorNames={};
 export async function getMyPonds(uid){
     const ponds=collection(database,"ponds");
     const results=new Map();
@@ -84,6 +85,21 @@ export async function getCurrentUser(){
     if(!auth){load();};
     await auth.authStateReady();
     return auth.currentUser;
+};
+export async function getUserById(uid){
+    let authorName=uid;
+    if(cachedAuthorNames[authorName]){return cachedAuthorNames[authorName];}
+    else{
+        // i lowkey forgot why i added this it shaves off like literally 3 attoseconds
+        // i think its to save api requests or smth
+        try{
+            const userData=await read(`frogs/${uid}`);
+            if(userData?.username){authorName=userData.username;};
+        }
+        catch(error){console.error("Error fetching user data:",error);}
+    }
+    cachedAuthorNames[uid]=authorName;
+    return authorName;
 };
 export function generateId(){return doc(collection(database,"temp")).id;};
 export async function write(path,data){return (await addDoc(collection(database,path),data)).id;};

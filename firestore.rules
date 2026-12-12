@@ -118,7 +118,7 @@ service cloud.firestore {
           && request.resource.data.createdAt == request.time;
       }
 
-      match /waterLilies/{waterlilyId} {
+      match /waterLilies/{waterLilyId} {
         allow read: if canAccessPond();
 
         allow create: if signedIn()
@@ -133,9 +133,6 @@ service cloud.firestore {
           && request.resource.data.joinedAt == request.time;
       }
 
-      match /waterlilies/{waterlilyId} {
-        allow read: if canAccessPond();
-      }
     }
   }
 }

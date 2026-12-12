@@ -2,14 +2,14 @@ import * as firebase from "./firebase.js";
 import * as dom from "./dom.js";
 export async function load(pondId,container,pondDetailsDiv,pond,isLotus,showPond){
     const lilyPads=await firebase.readCollection(`ponds/${pondId}/lilyPads`);
-    dom.safeElementAdd(pondDetailsDiv,"p","",`Lily Pads: ${lilyPads?.length||"No"}`);
-    if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","addLilyPad","Add Lily Pad");}
+    dom.safeElementAdd(pondDetailsDiv,"p","",`Lilypads: ${lilyPads?.length||"No"}`);
+    if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","addLilyPad","Add Lilypad");}
     for(const lilyPad of lilyPads||[]){dom.safeElementAdd(pondDetailsDiv,"button",lilyPad.id,lilyPad.name,"lilyPad");}
     try{
         const addLilyPadButton=document.getElementById("addLilyPad");
         addLilyPadButton.addEventListener("click",async()=>{
             const lilyPadCreationDialog=document.createElement("dialog");
-            dom.safeElementAdd(lilyPadCreationDialog,"h2","",`Add a new Lily Pad to ${pond.name}`);
+            dom.safeElementAdd(lilyPadCreationDialog,"h2","",`Add a new Lilypad to ${pond.name}`);
             dom.safeElementAdd(lilyPadCreationDialog,"input","lilyPadName","","");
             dom.safeElementAdd(lilyPadCreationDialog,"button","create","Create");
             dom.safeElementAdd(lilyPadCreationDialog,"button","close","Cancel");
@@ -23,13 +23,13 @@ export async function load(pondId,container,pondDetailsDiv,pond,isLotus,showPond
                 const lilyPadName=lilyPadCreationDialog.querySelector("#lilyPadName").value.trim();
                 if(!lilyPadName){
                     const errorMessage=lilyPadCreationDialog.querySelector("#errorMessage");
-                    errorMessage.textContent="Lily Pad name cannot be empty.";
+                    errorMessage.textContent="Lilypad name cannot be empty.";
                     createButton.disabled=false;
                     return;
                 };
                 if(lilyPadName.length>64){
                     const errorMessage=lilyPadCreationDialog.querySelector("#errorMessage");
-                    errorMessage.textContent="Lily Pad name cannot exceed 64 characters.";
+                    errorMessage.textContent="Lilypad name cannot exceed 64 characters.";
                     createButton.disabled=false;
                     return;
                 };
@@ -38,16 +38,16 @@ export async function load(pondId,container,pondDetailsDiv,pond,isLotus,showPond
                         name:lilyPadName,
                         createdAt:firebase.getTimestamp()
                     });
-                    console.log("Lily Pad created successfully:",lilyPadName);
+                    console.log("Lilypad created successfully:",lilyPadName);
                     const errorMessage=lilyPadCreationDialog.querySelector("#errorMessage");
                     errorMessage.textContent="";
                     const successMessage=lilyPadCreationDialog.querySelector("#successMessage");
-                    successMessage.textContent=`Lily Pad created successfully!`;
+                    successMessage.textContent=`Lilypad created successfully!`;
                     lilyPadCreationDialog.close();
                     lilyPadCreationDialog.remove();
                     await showPond(pondId,container);
                 }catch(error){
-                    console.error("Error creating Lily Pad:",error);
+                    console.error("Error creating Lilypad:",error);
                     createButton.disabled=false;
                 };
             });

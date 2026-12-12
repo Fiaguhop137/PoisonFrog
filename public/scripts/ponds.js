@@ -2,48 +2,48 @@ import * as login from "./login.js";
 import * as firebase from "./firebase.js";
 import * as sidebar from "./sidebar.js";
 import * as dom from "./dom.js";
-import * as lilypads from "./lilypads.js";
+import * as lilyPads from "./lilypads.js";
 export async function showPond(pondId,container){
     container.innerHTML="";
     const pondsDiv=document.getElementById("ponds");
     if(!pondsDiv){console.error("Ponds div not found");return;}
     const pond=await firebase.read(`ponds/${pondId}`);
-    const waterlilies=await firebase.readCollection(`ponds/${pondId}/waterlilies`);
+    const waterLilies=await firebase.readCollection(`ponds/${pondId}/waterLilies`);
     if(!pond){console.error("Pond not found");return;}
     const isLotus=(await login.getCurrentUser()).uid===pond.lotus;
     if(isLotus){console.log("User is the lotus of this pond");}
     const pondDetailsDiv=dom.safeElementAdd(container,"div","pondDetails","");
     dom.safeElementAdd(pondDetailsDiv,"h2","",pond.name);
-    dom.safeElementAdd(pondDetailsDiv,"button","viewWaterlilies",`${waterlilies.length||"No"} Waterlilies`);
-    if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","addWaterlily","Add Waterlily");};
-    await lilypads.load(pondId,container,pondDetailsDiv,pond,isLotus,showPond);
+    dom.safeElementAdd(pondDetailsDiv,"button","viewWaterLilies",`${waterLilies.length||"No"} Waterlilies`);
+    if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","addWaterLily","Add Waterlily");};
+    await lilyPads.load(pondId,container,pondDetailsDiv,pond,isLotus,showPond);
     if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","deletePond","Delete Pond");}
     dom.safeElementAdd(pondDetailsDiv,"button","backToPonds","Back to Ponds");
-    const viewWaterliliesButton=document.getElementById("viewWaterlilies");
-    viewWaterliliesButton.addEventListener("click",async()=>{
-        const waterliliesDialog=document.createElement("dialog");
-        dom.safeElementAdd(waterliliesDialog,"h2","",`Waterlilies in ${pond.name}`);
-        dom.safeElementAdd(waterliliesDialog,"div","waterliliesList","");
-        dom.safeElementAdd(waterliliesDialog,"button","close","Close");
-        document.body.appendChild(waterliliesDialog);
-        const waterliliesList=waterliliesDialog.querySelector("#waterliliesList");
-        if(waterlilies.length===0){
-            const noWaterliliesMessage=document.createElement("p");
-            noWaterliliesMessage.textContent="No waterlilies in this pond.";
-            waterliliesList.appendChild(noWaterliliesMessage);
+    const viewWaterLiliesButton=document.getElementById("viewWaterLilies");
+    viewWaterLiliesButton.addEventListener("click",async()=>{
+        const waterLiliesDialog=document.createElement("dialog");
+        dom.safeElementAdd(waterLiliesDialog,"h2","",`Waterlilies in ${pond.name}`);
+        dom.safeElementAdd(waterLiliesDialog,"div","waterLiliesList","");
+        dom.safeElementAdd(waterLiliesDialog,"button","close","Close");
+        document.body.appendChild(waterLiliesDialog);
+        const waterLiliesList=waterLiliesDialog.querySelector("#waterLiliesList");
+        if(waterLilies.length===0){
+            const noWaterLiliesMessage=document.createElement("p");
+            noWaterLiliesMessage.textContent="No waterlilies in this pond.";
+            waterLiliesList.appendChild(noWaterLiliesMessage);
         }
-        waterlilies.forEach(waterlily=>{
-            const waterlilyElement=document.createElement("p");
-            waterlilyElement.textContent=waterlily;
-            waterliliesList.appendChild(waterlilyElement);
+        waterLilies.forEach(async (waterLily)=>{
+            const waterLilyElement=document.createElement("p");
+            waterLilyElement.textContent=await firebase.getUserById(waterLily.waterLily);
+            waterLiliesList.appendChild(waterLilyElement);
         });
-        dom.addCloseEventListener(waterliliesDialog);
-        waterliliesDialog.showModal();
+        dom.addCloseEventListener(waterLiliesDialog);
+        waterLiliesDialog.showModal();
     });
     try{
-        const addWaterlilyButton=document.getElementById("addWaterlily");
-        //lowkey too lazy rn do this later
-    }catch(e){console.log("Not lotus, skipping addWaterlily button setup.");};
+        const addWaterLilyButton=document.getElementById("addWaterLily");
+        addWaterLilyButton.addEventListener("click",()=>alert("coming soon"));
+    }catch(e){console.log("Not lotus, skipping addWaterLily button setup.");};
     const backButton=document.getElementById("backToPonds");
     backButton.addEventListener("click",()=>sidebar.load());
 };

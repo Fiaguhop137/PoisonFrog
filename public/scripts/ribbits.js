@@ -1,14 +1,13 @@
 import * as firebase from "./firebase.js";
 import * as dom from "./dom.js";
 // im pretty sure you can declare variables in one line but im too lazy to google it
-const PAGE_SIZE=20;
+const pageSize=20;
 let cursor=null;
 let loading=false;
 let scrollAmount=0;
 let hasMore=true;
 // im not a hypocrit okay i know you can empty declare them i just wasnt sure if you could also assign them in the same line
 let sendButton,messageText,messagesDiv;
-let cachedAuthorNames={};
 // this function, called displayMessages, DISPLAYS MESSAGES. revolutionary, i know
 export async function displayMessages(items){
     const fragment=document.createDocumentFragment();
@@ -33,17 +32,7 @@ export async function displayMessages(items){
         if(!sameAuthor||!closeTimes){
             if(authorId){
                 let authorName=authorId;
-                if(cachedAuthorNames[authorName]){authorName=cachedAuthorNames[authorName];}
-                else{
-                    // i lowkey forgot why i added this it shaves off like literally .2 attoseconds
-                    // i think its to save api requests or smth
-                    try{
-                        const userData=await firebase.read(`frogs/${authorId}`);
-                        if(userData?.username){authorName=userData.username;};
-                    }
-                    catch(error){console.error("Error fetching user data:",error);}
-                    cachedAuthorNames[authorId]=authorName;
-                }
+                authorName=await firebase.getUserById(authorId);
                 // is this excessive? yes. should i change it? perhaps. will i change it? no. do i enjoy being difficult? most certainly. 
                 dom.safeElementAdd(div,"span","",(authorName||"null"),"authorName");
                 const timestampEl=dom.safeElementAdd(div,"small","",null,"timestamp");
@@ -74,7 +63,7 @@ export async function loadMessages(older=false){
     const previousScrollHeight=messagesDiv.scrollHeight;
     try{
         // so basically load more if this is the first page so it creates the scroll bar but not on later ones cuz you only need it the first time
-        const page=await firebase.getReadable("ribbits",PAGE_SIZE*((older?0:scrollAmount)+1),older?cursor:null);
+        const page=await firebase.getReadable("ribbits",pageSize*((older?0:scrollAmount)+1),older?cursor:null);
         if(messagesDiv.scrollHeight<=messagesDiv.clientHeight){scrollAmount+=1;};
         // this is awaited so if you put it after the messagesDiv update itll flicker and this somehow took me 3 days to figure out
         const newFragment=await displayMessages(page.items.reverse());

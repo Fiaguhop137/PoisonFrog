@@ -1,18 +1,18 @@
 :root{
     color-scheme:light dark;
     --bg:#ffe2dc;
-    --bg-container:#f5c6d1;
-    --bg-button:#edbac6;
-    --bg-button-hover:#e0a9b7;
+    --bgContainer:#f5c6d1;
+    --bgButton:#edbac6;
+    --bgButtonHover:#e0a9b7;
     --border:#3f221e;
 }
 @media(prefers-color-scheme:dark){
     :root{
         color-scheme:dark;
         --bg:#4a2028;
-        --bg-container:#5c2b3a;
-        --bg-button:#693343;
-        --bg-button-hover:#7a3f4b;
+        --bgContainer:#5c2b3a;
+        --bgButton:#693343;
+        --bgButtonHover:#7a3f4b;
         --border:#f5c6d1;
     }
 }

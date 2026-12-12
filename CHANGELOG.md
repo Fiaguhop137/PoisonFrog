@@ -48,3 +48,5 @@
  - 1f89a-2026.12.04-20.51.06-0500: "bug fixes and improvments" - every dev ever
  - 1f89a-2026.12.05-17.37.11-0500: adressing all bugs and non-features: WAIFU(working as intended fuck you)
  - 1f89a-2026.12.09-18.56.38-0500: i havent been updaitng cuz school again and this is a small one but like idk i made the send bar look a bit nicer
+ - 1f89a-2026.12.11-19.15.03-0500: enforced camelCase
+ - 1f89a-2026.12.11-19.36.18-0500: added loti to waterlilies because even if your a lotus your still a waterlily
