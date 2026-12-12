@@ -50,3 +50,4 @@
  - 1f89a-2026.12.09-18.56.38-0500: i havent been updaitng cuz school again and this is a small one but like idk i made the send bar look a bit nicer
  - 1f89a-2026.12.11-19.15.03-0500: enforced camelCase
  - 1f89a-2026.12.11-19.36.18-0500: added loti to waterlilies because even if your a lotus your still a waterlily
+ - 1f89a-2026.12.11-21.39.26-0500: used svgo on lotus.svg
