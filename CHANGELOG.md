@@ -55,3 +55,4 @@
  - 1f89a-2026.12.12-15.32.11-0500: so i was working on ponds and got distracted and fully reorganized the css instead
  - 1f89a-2026.12.12-16.41.14-0500: im pretty sure ponds work now but not 100% sure
  - 1f89a-2026.12.12-16.47.12-0500: added noscript error delay
+ - 1f89a-2026.12.13-15.56.27-0500: moved waterlily logic to waterlilies.js

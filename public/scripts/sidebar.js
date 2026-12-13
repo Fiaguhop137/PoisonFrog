@@ -5,6 +5,10 @@ export async function load(){
     const sidebar=document.getElementById("sidebar");
     const user=await login.getCurrentUser();
     sidebar.innerHTML=`
+        <div id="logo">
+            <img class="logoImg" src="assets/poisonfrog_logo.png" alt="PoisonFrog Logo"/>
+            <span class="logoText">PoisonFrog</span>
+        </div>
         <div id="ponds"></div>
         <div id="userInfo">
             <p id="username"></p>

@@ -3,51 +3,21 @@ import * as firebase from "./firebase.js";
 import * as sidebar from "./sidebar.js";
 import * as dom from "./dom.js";
 import * as lilyPads from "./lilypads.js";
+import * as waterLilies from "./waterLilies.js";
 export async function showPond(pondId,container){
     container.innerHTML="";
     const pondsDiv=document.getElementById("ponds");
     if(!pondsDiv){console.error("Ponds div not found");return;}
     const pond=await firebase.read(`ponds/${pondId}`);
-    const waterLilies=await firebase.readCollection(`ponds/${pondId}/waterLilies`);
     if(!pond){console.error("Pond not found");return;}
     const isLotus=(await login.getCurrentUser()).uid===pond.lotus;
     if(isLotus){console.log("User is the lotus of this pond");}
     const pondDetailsDiv=dom.safeElementAdd(container,"div","pondDetails","");
     dom.safeElementAdd(pondDetailsDiv,"div","pondName",pond.name);
-    dom.safeElementAdd(pondDetailsDiv,"button","viewWaterLilies",`${waterLilies.length} Waterlil${waterLilies.length===1?"y":"ies"}`);
-    if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","addWaterLily","Add Waterlily");};
+    await waterLilies.load(pondId,pondDetailsDiv,pond,isLotus);
     await lilyPads.load(pondId,container,pondDetailsDiv,pond,isLotus,showPond);
     if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","deletePond","Delete Pond");}
     dom.safeElementAdd(pondDetailsDiv,"button","backToPonds","Back to Ponds");
-    const viewWaterLiliesButton=document.getElementById("viewWaterLilies");
-    viewWaterLiliesButton.addEventListener("click",async()=>{
-        const waterLiliesDialog=document.createElement("dialog");
-        dom.safeElementAdd(waterLiliesDialog,"h2","",`Waterlilies in ${pond.name}`);
-        dom.safeElementAdd(waterLiliesDialog,"div","waterLiliesList","");
-        dom.safeElementAdd(waterLiliesDialog,"button","close","Close");
-        const waterLiliesList=waterLiliesDialog.querySelector("#waterLiliesList");
-        const waterLilyElements=await Promise.all(waterLilies.map(async (waterLily)=>{
-            const frogName=await firebase.getUserById(waterLily.waterLily);
-            const waterLilyElement=document.createElement("p");
-            waterLilyElement.textContent=frogName;
-            if(waterLily.waterLily===pond.lotus){
-                const lotusElement=document.createElement("img");
-                lotusElement.src="assets/lotus.svg";
-                lotusElement.alt="Lotus";
-                lotusElement.classList.add("lotusIcon");
-                waterLilyElement.appendChild(lotusElement); 
-            }
-            return waterLilyElement;
-        }));
-        waterLilyElements.forEach(waterLilyElement=>waterLiliesList.appendChild(waterLilyElement));
-        document.body.appendChild(waterLiliesDialog);
-        dom.addCloseEventListener(waterLiliesDialog);
-        waterLiliesDialog.showModal();
-    });
-    try{
-        const addWaterLilyButton=document.getElementById("addWaterLily");
-        addWaterLilyButton.addEventListener("click",()=>alert("coming soon"));
-    }catch(e){console.log("Not lotus, skipping addWaterLily button setup.");};
     const backButton=document.getElementById("backToPonds");
     backButton.addEventListener("click",()=>sidebar.load());
 };
@@ -59,9 +29,8 @@ export async function load(container){
     try{
         ponds=await firebase.getMyPonds(uid);
         console.log("Ponds loaded:",ponds);
-    }catch(error){
-        console.error("Error loading ponds:",error);
     }
+    catch(error){console.error("Error loading ponds:",error);}
     ponds.forEach(pond=>{
         const pondDiv=document.createElement("div");
         pondDiv.classList.add("pond");
@@ -104,10 +73,8 @@ export async function load(container){
                     createdAt:firebase.getTimestamp(),
                     lotus:(await login.getCurrentUser()).uid
                 });
-                await firebase.write(`ponds/${pondId}/waterLilies`,{
-                    waterLily:(await login.getCurrentUser()).uid,
-                    joinedAt:firebase.getTimestamp()
-                });
+                // add yourself as a waterlily to the new pond
+                await waterLilies.add(pondId,(await login.getCurrentUser()).uid);
                 const errorMessage=pondCreationDialog.querySelector("#errorMessage");
                 errorMessage.textContent="";
                 const successMessage=pondCreationDialog.querySelector("#successMessage");

@@ -167,6 +167,7 @@ p,span,small,h1,pre,code {
     background-color: var(--bgButton);
     color: var(--black);
     user-select: none;
+    margin-top: 12px;
 }
 .pond {
     padding: 10px 22px;
@@ -176,7 +177,6 @@ p,span,small,h1,pre,code {
 #createPond {
     gap: 6px;
     width: 100%;
-    margin-top: 12px;
     padding: 6px;
 }
 #createPond::before {
@@ -214,4 +214,19 @@ p,span,small,h1,pre,code {
     height: 16px;
     margin-left: 4px;
     padding-top: 4px;
+}
+.logoImg {
+    width: 32px;
+    height: 32px;
+    margin-right: 8px;
+    justify-self: center;
+    align-self: center;
+    margin-bottom: -1px;
+}
+.logoText {
+    font-size: 32px;
+    font-weight: 600;
+    display: inline-block;
+    transform: translateY(-4px);
+    margin-bottom: 0;
 }
