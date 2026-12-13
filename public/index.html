@@ -13,7 +13,41 @@
         <link rel="icon" href="assets/poisonfrog_icon.png"/>
     </head>
     <body>
-        <div id="body"><h1>Uh oh!</h1><p>Something went wrong and javascript failed to load. Please report this to the issue tracker if this screen persists for longer than a minute(sometimes it just loads slow okay give it some time). Try to be as descriptive as possible when reporting. If possible, paste console(press f12 or ctrl+shift+i to open console) logs in the issue tracker as well. </p></div>
+        <div id="body">
+            <style>
+                .noscriptError{
+                    opacity:0;
+                    animation:appear forwards;
+                    animation-delay:5s;
+                }
+                .loading{
+                    animation:vanish forwards;
+                    animation-delay:5s;
+                    position:fixed;
+                    inset:0;
+                    display:grid;
+                    place-items:center;
+                    margin:0;
+                    padding:1rem;
+                    box-sizing:border-box;
+                    font-size:min(15vw,20vh);
+                    line-height:1;
+                    text-align:center;
+                }
+                @keyframes appear{to{opacity:1;}}
+                @keyframes vanish{to{opacity:0;}}
+            </style>
+            <noscript><style>.noscriptError{opacity:1!important;}</style></noscript>
+            <div class="loading">Loading PoisonFrog...<br/>(Please be patient)</div>
+            <div class="noscriptError">
+                <h1>Uh oh!</h1>
+                <p>
+                    Something went wrong and javascript failed to load. 
+                    Please report this to the issue tracker. Try to be as descriptive as possible when reporting. 
+                    If possible, paste console(press f12 or ctrl+shift+i to open console) logs in the issue tracker. 
+                </p>
+            </div>
+        </div>
         <script type="module" src="scripts/core.js"></script>
     </body>
 </html>

@@ -54,3 +54,4 @@
  - 1f89a-2026.12.12-10.35.24-0500: added lotus.svg to waterlily screen to show pond lotus
  - 1f89a-2026.12.12-15.32.11-0500: so i was working on ponds and got distracted and fully reorganized the css instead
  - 1f89a-2026.12.12-16.41.14-0500: im pretty sure ponds work now but not 100% sure
+ - 1f89a-2026.12.12-16.47.12-0500: added noscript error delay
