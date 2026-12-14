@@ -7,18 +7,36 @@ export async function load(){
         <div id="loginBox">
             <h2>Login</h2>
             <input type="text" placeholder="Username" id="loginUsername"/>
-            <input type="password" placeholder="Password" id="loginPassword"/>
+            <div class="passwordWrapper">
+                <input type="password" placeholder="Password" id="loginPassword"/>
+                <input type="checkbox" id="showLoginPassword" aria-label="Show Password"></input>
+            </div>
             <button id="loginButton">Login</button>
         </div>
         <div id="registerBox">
             <h2>Register</h2>
             <input type="text" placeholder="Username" id="registerUsername"/>
-            <input type="password" placeholder="Password" id="registerPassword"/>
+            <div class="passwordWrapper">
+                <input type="password" placeholder="Password" id="registerPassword"/>
+                <input type="checkbox" id="showRegisterPassword" aria-label="Show Password"></input>
+            </div>
             <button id="registerButton">Register</button>
         </div>
     `;
     const loginButton=document.getElementById("loginButton");
     const registerButton=document.getElementById("registerButton");
+    const showLoginPasswordButton=document.getElementById("showLoginPassword");
+    const showRegisterPasswordButton=document.getElementById("showRegisterPassword");
+    showLoginPasswordButton.addEventListener("click",()=>{
+        const loginPasswordInput=document.getElementById("loginPassword");
+        if(loginPasswordInput.type==="password"){loginPasswordInput.type="text";}
+        else{loginPasswordInput.type="password";}
+    });
+    showRegisterPasswordButton.addEventListener("click",()=>{
+        const registerPasswordInput=document.getElementById("registerPassword");
+        if(registerPasswordInput.type==="password"){registerPasswordInput.type="text";}
+        else{registerPasswordInput.type="password";}
+    });
     loginButton.addEventListener("click",async()=>{
         const username=document.getElementById("loginUsername").value;
         const password=document.getElementById("loginPassword").value;
