@@ -10,10 +10,11 @@ A ground-up, open-source Discord-like chatting application.
 
 **Official link**: [poisonfrog.pages.dev](https://poisonfrog.pages.dev/)\
 **Mirror link (for restricted networks/schools)**: [poisonfrog-1f89a.web.app](https://poisonfrog-1f89a.web.app/)\
-*Note: We plan to buy poisonfrog.org, but it is currently out of our budget.* 
+*Note: We plan to buy a domain, but it is currently out of our budget.* 
 
 ### Software Stack
-We use only plain HTML5, CSS3, and JS. No React, Vue, or other website builders were used. All source code is fully open source and viewable in this repository. 
+We use only plain HTML5, CSS3, and vanilla JS in the frontend. No TypeScript, React, Vue, or other website builders were used. All source code is fully open source and viewable in this repository. 
+Firebase is used as our backend servers, although that may change in the future, we promise not to delete user data if we even do make the switch! 
 
 #### History
-PoisonFrog is a ground-up rewrite and rebrand of `Fiaguhop137/FroggoCord`, built from scratch with zero shared code or assets. `Fiaguhop137/FroggoCord` was originally forked from `benboilol/FroggoCord` because the owner refused to use git and consistently overwrote work. `Fiaguhop137/FroggoCord` eventually became increasingly difficult to meaningfully edit because of the amount of inherited AI code. 
+PoisonFrog is a ground-up rewrite and rebrand of `Fiaguhop137/FroggoCord`, built from scratch with zero shared code or assets. `Fiaguhop137/FroggoCord` was originally forked from `benboilol/FroggoCord` because the owner refused to use git and consistently overwrote work. `Fiaguhop137/FroggoCord` eventually became increasingly difficult to meaningfully edit because of the amount of unmaintainable inherited AI code. 
