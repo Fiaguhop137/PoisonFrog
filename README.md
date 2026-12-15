@@ -2,12 +2,18 @@
 
 [![Open Source](https://img.shields.io/badge/Open%20Source-lightgreen?logo=opensourceinitiative&logoColor=darkgreen&style=for-the-badge)](https://github.com/Fiaguhop137/PoisonFrog)
 
-This is a Discord-like chatting application. `Fiaguhop137/FroggoCord` was originally forked from `benboilol/FroggoCord` because the owner refused to properly use Git and constantly overwrote work with force pushes. `Fiaguhop137/FroggoCord` eventually became increasingly difficult to meaningfully edit because over 80% of its inherited code was AI-made or AI-assisted, so PoisonFrog is a ground-up rewrite. It no longer shares any assets or code with `benboilol/FroggoCord`. 
+A ground-up, open-source Discord-like chatting application. 
 
-In the future we will have a better logo but in the mean time you get my vector art ;p
+## Official Links
+> [!WARNING]
+> It is very important you do not use any links except the two listed. Any website claiming to be PoisonFrog that is not one of the two official links is most likely phishing or credential theft. 
 
-Hence... THE REBRAND!
+**Official link**: [poisonfrog.pages.dev](https://poisonfrog.pages.dev/)\
+**Mirror link (for restricted networks/schools)**: [poisonfrog-1f89a.web.app](https://poisonfrog-1f89a.web.app/)\
+*Note: We plan to buy poisonfrog.org, but it is currently out of our budget.* 
 
-Official link: [poisonfrog.pages.dev](https://poisonfrog.pages.dev/)
-Firebase link(some schools do not allow pages.dev but this one is uglier): [poisonfrog-1f89a.web.app](https://poisonfrog-1f89a.web.app/)
-We plan to buy poisonfrog.org, but it is currently out of our budget. 
+### Software Stack
+We use only plain HTML5, CSS3, and JS. No React, Vue, or other website builders were used. All source code is fully open source and viewable in this repository. 
+
+#### History
+PoisonFrog is a ground-up rewrite and rebrand of `Fiaguhop137/FroggoCord`, built from scratch with zero shared code or assets. `Fiaguhop137/FroggoCord` was originally forked from `benboilol/FroggoCord` because the owner refused to use git and consistently overwrote work. `Fiaguhop137/FroggoCord` eventually became increasingly difficult to meaningfully edit because of the amount of inherited AI code. 

@@ -1,6 +1,6 @@
 # Changelog
  - 1f89a-2026.11.23-19.29.26-0500: added changelog
- - 1f89a-2026.11.23-19.29.57-0500: ported many old assets from froggocord like branding and stuff; wrote readme
+ - 1f89a-2026.11.23-19.29.57-0500: ported many old assets from my froggocord like branding and stuff; wrote readme
  - 1f89a-2026.11.23-21.02.41-0500: stole firebase.js from xkcf
  - 1f89a-2026.11.23-21.02.49-0500: added basic index.html
  - 1f89a-2026.11.23-21.21.35-0500: added favicon to test
@@ -18,9 +18,9 @@
  - 1f89a-2026.11.25-16.21.55-0500: added settings dialog
  - 1f89a-2026.11.25-17.09.00-0500: added theme switching to accessability settings
  - 1f89a-2026.11.25-18.58.15-0500: better 404.html
- - 1f89a-2026.11.25-20.00.33-0500: i changed a lot and i forgot half but i think i added uid based authors and made some theme changes which im still working on cuz again this is from froggocord and i hate parsing ai slop code
+ - 1f89a-2026.11.25-20.00.33-0500: i changed a lot and i forgot half but i think i added uid based authors and made some theme changes which im still working on cuz again this is from my old froggocord and i hate parsing ai slop code
  - 1f89a-2026.11.25-20.06.19-0500: added a bunch of weird meta stuff as sacrific to the seo gods
- - 1f89a-2026.11.25-22.32.41-0500: redid the css colors so im no longer stealing from firefox and were leaving froggocord behing
+ - 1f89a-2026.11.25-22.32.41-0500: redid the css colors so im no longer stealing from firefox and were leaving the old froggocord repo behind
  - 1f89a-2026.11.25-22.47.48-0500: made slightly ambitious to-do.txt
  - 1f89a-2026.11.26-10.42.56-0500: moved sidebar to dedicated js file because i have a feeling itll get very big very quickly
  - 1f89a-2026.11.27-14.31.30-0500: added ponds. ive decided i hate firestore rules because they dont follow any other language syntax i know
