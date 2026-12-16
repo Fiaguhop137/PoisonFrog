@@ -72,6 +72,13 @@ export async function readCollection(path){
     const snapshot=await getDocs(collection(database,path));
     return snapshot.docs.map(item=>({...item.data(),id:item.id}));
 };
+export function generateInviteCode(length=6){
+  const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  const bytes=crypto.getRandomValues(new Uint8Array(length));
+  let result="";
+  for (let i=0;i<length;i++){result+=chars[bytes[i]&63];};
+  return result;
+};
 export async function getReadable(path,pageSize=20,cursor=null){
     const constraints=[orderBy("timestamp","desc"),orderBy(documentId()),limit(pageSize)];
     if(cursor){constraints.push(startAfter(cursor));};
