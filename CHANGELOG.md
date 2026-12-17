@@ -58,3 +58,4 @@
  - 1f89a-2026.12.13-15.56.27-0500: moved waterlily logic to waterlilies.js
  - 1f89a-2026.12.14-17.08.37-0500: added show password thingy to login screen
  - 1f89a-2026.12.16-18.52.34-0500: started working on invites, not finished
+ - 1f89a-2026.12.16-19.26.06-0500: added enter key event listener so you can just press enter on login. its the little things that add up

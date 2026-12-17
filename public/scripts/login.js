@@ -9,7 +9,7 @@ export async function load(){
             <input type="text" placeholder="Username" id="loginUsername"/>
             <div class="passwordWrapper">
                 <input type="password" placeholder="Password" id="loginPassword"/>
-                <input type="checkbox" id="showLoginPassword" aria-label="Show Password"></input>
+                <input type="checkbox" id="showLoginPassword" aria-label="Show Password">
             </div>
             <button id="loginButton">Login</button>
         </div>
@@ -18,7 +18,7 @@ export async function load(){
             <input type="text" placeholder="Username" id="registerUsername"/>
             <div class="passwordWrapper">
                 <input type="password" placeholder="Password" id="registerPassword"/>
-                <input type="checkbox" id="showRegisterPassword" aria-label="Show Password"></input>
+                <input type="checkbox" id="showRegisterPassword" aria-label="Show Password">
             </div>
             <button id="registerButton">Register</button>
         </div>
@@ -37,21 +37,27 @@ export async function load(){
         if(registerPasswordInput.type==="password"){registerPasswordInput.type="text";}
         else{registerPasswordInput.type="password";}
     });
+    const loginUsername=document.getElementById("loginUsername").value;
+    const loginPassword=document.getElementById("loginPassword").value;
+    const registerUsername=document.getElementById("registerUsername").value;
+    const registerPassword=document.getElementById("registerPassword").value;
+    //add enter key event listener for all the input fields to trigger login or register
+    const loginInputs=[loginUsername,loginPassword];
+    const registerInputs=[registerUsername,registerPassword];
+    //manually just triggering click is probably not the best way to do this, but its easy and it works so idc
+    loginInputs.forEach(input=>{input.addEventListener("keypress",event=>{if(event.key==="Enter"){loginButton.click();}});});
+    registerInputs.forEach(input=>{input.addEventListener("keypress",event=>{if(event.key==="Enter"){registerButton.click();}});});
     loginButton.addEventListener("click",async()=>{
-        const username=document.getElementById("loginUsername").value;
-        const password=document.getElementById("loginPassword").value;
         try{
-            await firebase.login(username,password);
+            await firebase.login(loginUsername,loginPassword);
         }catch(error){
             console.error("Error logging in:",error);
             alert("Error logging in: "+error.message);
         };
     });
     registerButton.addEventListener("click",async()=>{
-        const username=document.getElementById("registerUsername").value;
-        const password=document.getElementById("registerPassword").value;
         try{
-            const newUserData=await firebase.register(username,password);
+            const newUserData=await firebase.register(registerUsername,registerPassword);
             console.log("New frog created:",newUserData);
             await firebase.create('frogs',newUserData.uid,{
                 username:newUserData.displayName,
