@@ -8,14 +8,15 @@ export async function add(pondId,uid){
 }
 export async function load(pondId,pondDetailsDiv,pond,isLotus){
     const waterLilies=await firebase.readCollection(`ponds/${pondId}/waterLilies`);
-    const viewWaterLiliesButton=dom.safeElementAdd(pondDetailsDiv,"button","viewWaterLilies",`${waterLilies.length} Waterlil${waterLilies.length===1?"y":"ies"}`);
+    const viewWaterLiliesButton=dom.safeElementAdd(pondDetailsDiv,"button","",`${waterLilies.length} Waterlil${waterLilies.length===1?"y":"ies"}`,"viewWaterLilies");
     if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","addWaterLily","Add Waterlily");}
     // show a dialog with the list of waterlilies when the button is clicked
     viewWaterLiliesButton.addEventListener("click",async()=>{
         const waterLiliesDialog=document.createElement("dialog");
+        waterLiliesDialog.classList.add("dialog");
         dom.safeElementAdd(waterLiliesDialog,"h2","",`Waterlilies in ${pond.name}`);
         const waterLiliesList=dom.safeElementAdd(waterLiliesDialog,"div","waterLiliesList","");
-        dom.safeElementAdd(waterLiliesDialog,"button","close","Close");
+        dom.safeElementAdd(waterLiliesDialog,"button","","Close","closeButton");
         const waterLilyElements=await Promise.all(waterLilies.map(async(waterLily)=>{
             const frogName=await firebase.getUserById(waterLily.waterLily);
             const waterLilyElement=document.createElement("p");
@@ -42,12 +43,13 @@ export async function load(pondId,pondDetailsDiv,pond,isLotus){
 }
 async function addWaterLilyDialog(pondId,pondDetailsDiv,pond){
     const addWaterLilyDialog=document.createElement("dialog");
+    addWaterLilyDialog.classList.add("dialog");
     dom.safeElementAdd(addWaterLilyDialog,"h2","",`Add a new Waterlily to ${pond.name}`);
     dom.safeElementAdd(addWaterLilyDialog,"p","",`Enter the username of the frog you want to add as a Waterlily or have them enter a invite code.`);
     dom.safeElementAdd(addWaterLilyDialog,"button","generateInviteCode","Generate Invite Code");
     dom.safeElementAdd(addWaterLilyDialog,"input","waterLilyUsername","","Username");
     dom.safeElementAdd(addWaterLilyDialog,"button","add","Add");
-    dom.safeElementAdd(addWaterLilyDialog,"button","close","Cancel");
+    dom.safeElementAdd(addWaterLilyDialog,"button","","Cancel","closeButton");
     dom.safeElementAdd(addWaterLilyDialog,"p","errorMessage","","error");
     dom.safeElementAdd(addWaterLilyDialog,"p","successMessage","","success");
     dom.addCloseEventListener(addWaterLilyDialog);

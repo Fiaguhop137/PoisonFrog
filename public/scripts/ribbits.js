@@ -103,7 +103,7 @@ export async function load(pondId,lilyPadId){
     ribbitsDiv.innerHTML=`
         <div id="msgs"></div>
         <textarea placeholder="Enter your ribbit here..." id="ribbit" style="resize:none !important;"></textarea>
-        <button id="send">Send</button>
+        <button class="button" id="send">Send</button>
     `;
     sendButton=document.getElementById("send");
     messageText=document.getElementById("ribbit");

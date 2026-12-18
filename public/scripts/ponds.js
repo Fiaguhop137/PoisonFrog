@@ -13,11 +13,11 @@ export async function showPond(pondId,container){
     const isLotus=(await login.getCurrentUser()).uid===pond.lotus;
     if(isLotus){console.log("User is the lotus of this pond");}
     const pondDetailsDiv=dom.safeElementAdd(container,"div","pondDetails","");
-    dom.safeElementAdd(pondDetailsDiv,"div","pondName",pond.name);
+    dom.safeElementAdd(pondDetailsDiv,"div","",pond.name,"pondName");
     await waterLilies.load(pondId,pondDetailsDiv,pond,isLotus);
     await lilyPads.load(pondId,container,pondDetailsDiv,pond,isLotus,showPond);
-    if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","deletePond","Delete Pond");}
-    dom.safeElementAdd(pondDetailsDiv,"button","backToPonds","Back to Ponds");
+    if(isLotus){dom.safeElementAdd(pondDetailsDiv,"button","deletePond","Delete Pond","button");}
+    dom.safeElementAdd(pondDetailsDiv,"button","backToPonds","Back to Ponds","button");
     const backButton=document.getElementById("backToPonds");
     backButton.addEventListener("click",()=>sidebar.load());
 };
@@ -38,21 +38,22 @@ export async function load(container){
         pondDiv.addEventListener("click",()=>{showPond(pond.id,container)});
         container.appendChild(pondDiv);
     });
-    container.insertAdjacentHTML("beforeend",`<button id="newPond">New Pond</button>`);
-    const newPondButton=container.querySelector("#newPond");
+    container.insertAdjacentHTML("beforeend",`<button class="button newPond">New Pond</button>`);
+    const newPondButton=container.querySelector(".newPond");
     newPondButton.addEventListener("click",async()=>{
         const pondCreationDialog=document.createElement("dialog");
+        pondCreationDialog.classList.add("dialog");
         pondCreationDialog.innerHTML=`
             <h2>Create a new pond or join an existing one</h2>
             <h3>Join</h3>
-            <input type="text" placeholder="Your invite code. Example: abc123" id="inviteCodeInput"/>
-            <button id="join">Join</button>
-            <hr/>
+            <input class="dialogInline inviteCodeInput" type="text" placeholder="Your invite code. Example: abc123" id="inviteCodeInput"/>
+            <button class="button dialogInline" id="join">Join</button>
+            <hr class="dialogDivider"/>
             <h3>Create</h3>
-            <input type="text" placeholder="Pond name" id="pondNameInput"/>
-            <button id="create">Create</button>
-            <hr/>
-            <button id="close">Cancel</button>
+            <input class="dialogInline pondNameInput" type="text" placeholder="Pond name" id="pondNameInput"/>
+            <button class="button dialogInline" id="create">Create</button>
+            <hr class="dialogDivider"/>
+            <button class="button closeButton">Cancel</button>
             <p class="error" id="errorMessage"></p>
             <p class="success" id="successMessage"></p>
         `;

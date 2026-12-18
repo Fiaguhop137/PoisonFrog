@@ -2,25 +2,25 @@ import * as firebase from "./firebase.js";
 export async function load(){
     const body=document.getElementById("body");
     body.innerHTML=`
-        <h1>PoisonFrog</h1>
-        <p>Welcome to PoisonFrog!</p>
+        <h1 class="pageTitle">PoisonFrog</h1>
+        <p class="pageIntro">Welcome to PoisonFrog!</p>
         <div id="loginBox">
             <h2>Login</h2>
-            <input type="text" placeholder="Username" id="loginUsername"/>
+            <input class="authInput" type="text" placeholder="Username" id="loginUsername"/>
             <div class="passwordWrapper">
-                <input type="password" placeholder="Password" id="loginPassword"/>
-                <input type="checkbox" id="showLoginPassword" aria-label="Show Password">
+                <input class="authInput passwordInput" type="password" placeholder="Password" id="loginPassword"/>
+                <input class="passwordToggle" type="checkbox" id="showLoginPassword" aria-label="Show Password">
             </div>
-            <button id="loginButton">Login</button>
+            <button class="button" id="loginButton">Login</button>
         </div>
         <div id="registerBox">
             <h2>Register</h2>
-            <input type="text" placeholder="Username" id="registerUsername"/>
+            <input class="authInput" type="text" placeholder="Username" id="registerUsername"/>
             <div class="passwordWrapper">
-                <input type="password" placeholder="Password" id="registerPassword"/>
-                <input type="checkbox" id="showRegisterPassword" aria-label="Show Password">
+                <input class="authInput passwordInput" type="password" placeholder="Password" id="registerPassword"/>
+                <input class="passwordToggle" type="checkbox" id="showRegisterPassword" aria-label="Show Password">
             </div>
-            <button id="registerButton">Register</button>
+            <button class="button" id="registerButton">Register</button>
         </div>
     `;
     const loginButton=document.getElementById("loginButton");

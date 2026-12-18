@@ -37,14 +37,9 @@ service cloud.firestore {
     match /frogs/{uid} {
       allow read: if signedIn();
 
-      allow create: if isOwner(uid)
-        && !request.resource.data.keys().hasAny(['uid']);
-
-      allow update: if isOwner(uid)
-        && !request.resource.data.diff(resource.data)
-          .affectedKeys().hasAny(['createdAt']);
-
-      allow delete: if false;
+      // A frog owns its profile document and may manage its contents freely.
+      // Everyone else may read it, but cannot create, update, or delete it.
+      allow create, update, delete: if isOwner(uid);
     }
 
     match /ponds/{pondId} {

@@ -2,10 +2,11 @@ import * as dom from "./dom.js";
 import * as firebase from "./firebase.js";
 export async function load(){
     const settingsDialog=document.createElement("dialog");
+    settingsDialog.classList.add("dialog");
     settingsDialog.innerHTML=`
         <h2>Settings</h2>
-        <button id="accessibility">Accessibility</button>
-        <button id="close">Close</button>
+        <button class="button" id="accessibility">Accessibility</button>
+        <button class="button closeButton">Close</button>
     `;
     document.body.appendChild(settingsDialog);
     const accessibilitySettingsButton=settingsDialog.querySelector("#accessibility");
@@ -15,11 +16,12 @@ export async function load(){
             <h2>Accessibility Settings</h2>
             <label for="theme">Theme:</label>
             <div id="themes"></div>
-            <button id="close">Close</button>
+            <button class="button closeButton">Close</button>
         `;
         const themeContainer=settingsDialog.querySelector("#themes");
         for(const theme of themes){
             const button=document.createElement("button");
+            button.classList.add("button");
             button.textContent=theme;
             const themeLink=document.getElementById("themeLink");
             button.addEventListener("click",async ()=>{

@@ -13,12 +13,33 @@
 * {
     box-sizing: border-box;
 }
-body {
+.appPage {
     margin: 0;
     background-color: var(--bg);
 }
-p,span,small,h1,pre,code {
+#body {
     color: var(--black);
+}
+.button {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    background-color: var(--bgButton);
+    color: var(--black);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+.button:hover:not(:disabled) {
+    background-color: var(--bgButtonHover);
+}
+.button:focus-visible {
+    outline: 2px solid var(--frogGreen);
+    outline-offset: 2px;
+}
+.button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
 }
 #body {
     display: grid;
@@ -28,15 +49,15 @@ p,span,small,h1,pre,code {
     height: 100dvh;
     padding: 12px;
 }
-#body > :is(h1, p) {
+#body > :is(.pageTitle, .pageIntro) {
     grid-row: 1;
     align-self: center;
     margin: 0;
 }
-#body > h1 {
+#body > .pageTitle {
     grid-column: 1;
 }
-#body > p {
+#body > .pageIntro {
     grid-column: 2 / 4;
 }
 #body:has(#loginBox):has(#registerBox),
@@ -58,7 +79,7 @@ p,span,small,h1,pre,code {
     border-radius: 8px;
     background-color: var(--bgContainer);
 }
-#body:has(#loginBox):has(#registerBox) :is(input,button):not([type="checkbox"]){
+#body:has(#loginBox):has(#registerBox) :is(.authInput, .button):not(.passwordToggle){
     width: 60%;
     height: 30px;
     border: 1px solid var(--black);
@@ -75,17 +96,16 @@ p,span,small,h1,pre,code {
     align-items: center;
     margin-bottom: 12px;
 }
-#body:has(#loginBox):has(#registerBox) :is(input[id="loginUsername"], input[id="registerUsername"]) {
+#body:has(#loginBox):has(#registerBox) :is(#loginUsername, #registerUsername) {
     margin-bottom: 12px;
 }
-#body:has(#loginBox):has(#registerBox) .passwordWrapper input[type="password"],
-#body:has(#loginBox):has(#registerBox) .passwordWrapper input[type="text"] {
+#body:has(#loginBox):has(#registerBox) .passwordWrapper .passwordInput {
     width: 100%;
     height: 100%;
     padding-right: 28px; 
     box-sizing: border-box;
 }
-#body:has(#loginBox, #registerBox) :is(#loginBox, #registerBox) .passwordWrapper input[type="checkbox"] {
+#body:has(#loginBox, #registerBox) :is(#loginBox, #registerBox) .passwordWrapper .passwordToggle {
     position: absolute;
     right: 6px;
     margin: 0;
@@ -99,14 +119,14 @@ p,span,small,h1,pre,code {
     border: none;
     padding: 0;
 }
-#body:has(#loginBox, #registerBox) :is(#loginBox, #registerBox) input[type="checkbox"]::before,
-#body:has(#loginBox, #registerBox) :is(#loginBox, #registerBox) input[type="checkbox"]::after {
+#body:has(#loginBox, #registerBox) :is(#loginBox, #registerBox) .passwordToggle::before,
+#body:has(#loginBox, #registerBox) :is(#loginBox, #registerBox) .passwordToggle::after {
     grid-area: 1 / 1;
 }
-#body:has(#loginBox, #registerBox) :is(#loginBox, #registerBox) input[type="checkbox"]::before {
+#body:has(#loginBox, #registerBox) :is(#loginBox, #registerBox) .passwordToggle::before {
     content: "👁";
 }
-#body:has(#loginBox, #registerBox) :is(#loginBox, #registerBox) input[type="checkbox"]:not(:checked)::after {
+#body:has(#loginBox, #registerBox) :is(#loginBox, #registerBox) .passwordToggle:not(:checked)::after {
     content: "/";
     rotate: 45deg;
 }
@@ -171,17 +191,36 @@ p,span,small,h1,pre,code {
 #ribbit:focus {
     border-color: var(--frogGreen);
 }
-#body:has(#loginBox):has(#registerBox) button,
+#body:has(#loginBox):has(#registerBox) .button,
 #send,
-#viewWaterLilies,
+.viewWaterLilies,
 .pond,
-#newPond,
+.newPond,
 #logout,
 #settings {
     cursor: pointer;
 }
+#pondDetails {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+#pondDetails > .pondName,
+#pondDetails > .pondStat {
+    flex-basis: 100%;
+    margin: 0;
+}
+#pondDetails > .pondName {
+    font-size: 24px;
+    font-weight: 600;
+}
+#pondDetails > .button,
+.lilyPad {
+    min-height: 34px;
+}
 #send,
-#viewWaterLilies {
+.viewWaterLilies {
     grid-row: 2;
     padding: 10px 16px;
     border: 1px solid var(--poisonPurple);
@@ -193,12 +232,12 @@ p,span,small,h1,pre,code {
 #send {
     grid-column: 2;
 }
-#viewWaterLilies {
+.viewWaterLilies {
     grid-column: 3;
     align-self: start;
 }
 .pond,
-#newPond {
+.newPond {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -215,12 +254,12 @@ p,span,small,h1,pre,code {
     font-size: 16px;
     font-weight: 600;
 }
-#newPond {
+.newPond {
     gap: 6px;
     width: 100%;
     padding: 6px;
 }
-#newPond::before {
+.newPond::before {
     content: "+";
     font-size: 24px;
 }
@@ -245,7 +284,7 @@ p,span,small,h1,pre,code {
     content: "⚙";
 }
 .pond:hover,
-#newPond:hover,
+.newPond:hover,
 #logout:hover,
 #settings:hover {
     background-color: var(--bgButtonHover);
@@ -270,16 +309,16 @@ p,span,small,h1,pre,code {
     transform: translateY(-4px);
     margin-bottom: 0;
 }
-dialog {
+.dialog {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 8px;
     align-items: center;
 }
-dialog > :not(#inviteCodeInput, #join, #pondNameInput, #create) {
+.dialog > :not(.dialogInline) {
     grid-column: 1 / -1;
 }
-#inviteCodeInput, #pondNameInput {
+.inviteCodeInput, .pondNameInput {
     width: 100%;
     box-sizing: border-box;
     min-width: 0;
@@ -289,14 +328,17 @@ dialog > :not(#inviteCodeInput, #join, #pondNameInput, #create) {
     background-color: var(--bg);
     color: var(--black);
 }
-#join, #create {
+.dialogInline {
     padding: 6px 12px;
     border: 1px solid var(--black);
     border-radius: 4px;
     background-color: var(--bgButton);
     color: var(--black);
 }
-dialog hr {
+.dialog .button {
+    min-height: 34px;
+}
+.dialogDivider {
   width: 100%;
   box-sizing: border-box;
 }
