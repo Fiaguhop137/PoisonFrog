@@ -1,5 +1,5 @@
 rules_version = '2';
-/* imma be honest i lowkey just copied this from the firebase docs and changed some stuff to fit my thing so i don't really understand it all that well and the syntax looks super generic and confusing but it works so whatever */
+/* imma be honest i lowkey just copied this from the firebase docs and changed some stuff to fit my thing so i don't really understand it all that well and the syntax looks super generic and confusing but it works so whatever. im also kinda afraid of doing my usual syntax cuz idk the language specification*/
 
 service cloud.firestore {
   match /databases/{database}/documents {

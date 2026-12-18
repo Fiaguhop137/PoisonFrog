@@ -38,14 +38,20 @@ export async function load(container){
         pondDiv.addEventListener("click",()=>{showPond(pond.id,container)});
         container.appendChild(pondDiv);
     });
-    container.insertAdjacentHTML("beforeend",`<button id="createPond">Create Pond</button>`);
-    const createPondButton=container.querySelector("#createPond");
-    createPondButton.addEventListener("click",async()=>{
+    container.insertAdjacentHTML("beforeend",`<button id="newPond">New Pond</button>`);
+    const newPondButton=container.querySelector("#newPond");
+    newPondButton.addEventListener("click",async()=>{
         const pondCreationDialog=document.createElement("dialog");
         pondCreationDialog.innerHTML=`
-            <h2>Create a new pond</h2>
-            <input type="text" placeholder="Pond name" id="pondName"/>
+            <h2>Create a new pond or join an existing one</h2>
+            <h3>Join</h3>
+            <input type="text" placeholder="Your invite code. Example: abc123" id="inviteCodeInput"/>
+            <button id="join">Join</button>
+            <hr/>
+            <h3>Create</h3>
+            <input type="text" placeholder="Pond name" id="pondNameInput"/>
             <button id="create">Create</button>
+            <hr/>
             <button id="close">Cancel</button>
             <p class="error" id="errorMessage"></p>
             <p class="success" id="successMessage"></p>
@@ -54,7 +60,7 @@ export async function load(container){
         const createButton=pondCreationDialog.querySelector("#create");
         createButton.addEventListener("click",async()=>{
             createButton.disabled=true;
-            const pondName=pondCreationDialog.querySelector("#pondName").value.trim();
+            const pondName=pondCreationDialog.querySelector("#pondNameInput").value.trim();
             if(!pondName){
                 const errorMessage=pondCreationDialog.querySelector("#errorMessage");
                 errorMessage.textContent="Pond name cannot be empty.";

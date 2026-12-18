@@ -73,12 +73,20 @@ export async function readCollection(path){
     return snapshot.docs.map(item=>({...item.data(),id:item.id}));
 };
 export function generateInviteCode(length=6){
-  const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  const chars="0123456789abcdefghijkmnpqrstuwxy";
   const bytes=crypto.getRandomValues(new Uint8Array(length));
   let result="";
-  for (let i=0;i<length;i++){result+=chars[bytes[i]&63];};
+  for(let i=0;i<length;i++){result+=chars[bytes[i]&31];};
   return result;
 };
+export function normalizeInviteCode(code){
+    const fixes={"o":"0","l":"1","z":"2","v":"u"};
+    code=code.toLowerCase();
+    //i hate regex
+    code=code.replaceAll(/[olzv]/g,(c)=>fixes[c]);
+    code=code.replaceAll(/[^0123456789abcdefghijkmnpqrstuwxy]/g,"");
+    return code;
+}
 export async function getReadable(path,pageSize=20,cursor=null){
     const constraints=[orderBy("timestamp","desc"),orderBy(documentId()),limit(pageSize)];
     if(cursor){constraints.push(startAfter(cursor));};

@@ -90,7 +90,7 @@ async function addWaterLilyDialog(pondId,pondDetailsDiv,pond){
     generateInviteCodeButton.addEventListener("click",async()=>{
         generateInviteCodeButton.disabled=true;
         try{
-            const inviteCode=await firebase.generateInviteCode(pondId);
+            const inviteCode=firebase.generateInviteCode();
             const successMessage=addWaterLilyDialog.querySelector("#successMessage");
             successMessage.textContent=`Invite code generated successfully: ${inviteCode}`;
             console.log("Invite code generated successfully:",inviteCode);

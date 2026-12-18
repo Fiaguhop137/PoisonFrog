@@ -175,7 +175,7 @@ p,span,small,h1,pre,code {
 #send,
 #viewWaterLilies,
 .pond,
-#createPond,
+#newPond,
 #logout,
 #settings {
     cursor: pointer;
@@ -198,7 +198,7 @@ p,span,small,h1,pre,code {
     align-self: start;
 }
 .pond,
-#createPond {
+#newPond {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -215,12 +215,12 @@ p,span,small,h1,pre,code {
     font-size: 16px;
     font-weight: 600;
 }
-#createPond {
+#newPond {
     gap: 6px;
     width: 100%;
     padding: 6px;
 }
-#createPond::before {
+#newPond::before {
     content: "+";
     font-size: 24px;
 }
@@ -245,7 +245,7 @@ p,span,small,h1,pre,code {
     content: "⚙";
 }
 .pond:hover,
-#createPond:hover,
+#newPond:hover,
 #logout:hover,
 #settings:hover {
     background-color: var(--bgButtonHover);
@@ -269,4 +269,34 @@ p,span,small,h1,pre,code {
     display: inline-block;
     transform: translateY(-4px);
     margin-bottom: 0;
+}
+dialog {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+}
+dialog > :not(#inviteCodeInput, #join, #pondNameInput, #create) {
+    grid-column: 1 / -1;
+}
+#inviteCodeInput, #pondNameInput {
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 6px;
+    border: 1px solid var(--black);
+    border-radius: 4px;
+    background-color: var(--bg);
+    color: var(--black);
+}
+#join, #create {
+    padding: 6px 12px;
+    border: 1px solid var(--black);
+    border-radius: 4px;
+    background-color: var(--bgButton);
+    color: var(--black);
+}
+dialog hr {
+  width: 100%;
+  box-sizing: border-box;
 }
