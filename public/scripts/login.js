@@ -37,10 +37,10 @@ export async function load(){
         if(registerPasswordInput.type==="password"){registerPasswordInput.type="text";}
         else{registerPasswordInput.type="password";}
     });
-    const loginUsername=document.getElementById("loginUsername").value;
-    const loginPassword=document.getElementById("loginPassword").value;
-    const registerUsername=document.getElementById("registerUsername").value;
-    const registerPassword=document.getElementById("registerPassword").value;
+    const loginUsername=document.getElementById("loginUsername");
+    const loginPassword=document.getElementById("loginPassword");
+    const registerUsername=document.getElementById("registerUsername");
+    const registerPassword=document.getElementById("registerPassword");
     //add enter key event listener for all the input fields to trigger login or register
     const loginInputs=[loginUsername,loginPassword];
     const registerInputs=[registerUsername,registerPassword];
@@ -49,7 +49,7 @@ export async function load(){
     registerInputs.forEach(input=>{input.addEventListener("keypress",event=>{if(event.key==="Enter"){registerButton.click();}});});
     loginButton.addEventListener("click",async()=>{
         try{
-            await firebase.login(loginUsername,loginPassword);
+            await firebase.login(loginUsername.value,loginPassword.value);
         }catch(error){
             console.error("Error logging in:",error);
             alert("Error logging in: "+error.message);
@@ -57,7 +57,7 @@ export async function load(){
     });
     registerButton.addEventListener("click",async()=>{
         try{
-            const newUserData=await firebase.register(registerUsername,registerPassword);
+            const newUserData=await firebase.register(registerUsername.value,registerPassword.value);
             console.log("New frog created:",newUserData);
             await firebase.create('frogs',newUserData.uid,{
                 username:newUserData.displayName,

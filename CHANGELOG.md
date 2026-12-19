@@ -61,3 +61,4 @@
  - 1f89a-2026.12.16-19.26.06-0500: added enter key event listener so you can just press enter on login. its the little things that add up
  - 1f89a-2026.12.17-20.19.19-0500: more work on invites
  - 1f89a-2026.12.18-18.49.27-0500: made some major renames and standardized a few things internally
+ - 1f89a-2026.12.18-20.07.00-0500: login hotfix
